@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Magic Math Tables (1–15) — Read-Aloud Classroom Edition</title>
+  <title>Magic Math Studio (Nursery–8th Standard) — Read-Aloud Classroom Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -27,6 +27,8 @@
       --purple-700: #6d28d9;
       --amber-500: #f59e0b;
       --amber-700: #b45309;
+      --teal-500: #14b8a6;
+      --teal-700: #0f766e;
       --shadow-card: 0 12px 28px -6px rgba(30, 41, 59, 0.1);
       --radius-2xl: 28px;
       --radius-xl: 22px;
@@ -48,7 +50,7 @@
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 56px;
+      padding-bottom: 64px;
     }
 
     h1, h2, h3, h4, .font-display {
@@ -96,7 +98,7 @@
        3. TOP NAVIGATION HEADER
        ======================================================================== */
     header {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 4px solid #e2e8f0;
       padding: 12px 18px;
@@ -107,7 +109,7 @@
     }
 
     .header-inner {
-      max-width: 1360px;
+      max-width: 1420px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -125,7 +127,7 @@
     .brand-logo {
       width: 52px;
       height: 52px;
-      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      background: linear-gradient(135deg, #f59e0b, #ec4899, #6366f1);
       border-radius: 16px;
       display: flex;
       align-items: center;
@@ -137,7 +139,7 @@
     }
 
     .brand-title h1 {
-      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-size: clamp(1.1rem, 2.1vw, 1.5rem);
       background: linear-gradient(90deg, #2563eb, #9333ea, #db2777);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -161,8 +163,8 @@
     }
 
     .nav-tab {
-      padding: 10px 16px;
-      font-size: 0.98rem;
+      padding: 10px 14px;
+      font-size: 0.94rem;
       border-radius: 15px;
       background: transparent;
       color: #475569;
@@ -172,6 +174,12 @@
       background: var(--blue-500);
       color: #ffffff;
       box-shadow: 0 4px 0 var(--blue-700);
+    }
+
+    .nav-tab.active-topics {
+      background: var(--teal-500);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--teal-700);
     }
 
     .nav-tab.active-quiz {
@@ -263,7 +271,7 @@
        4. MAIN CONTAINER & CARDS
        ======================================================================== */
     main {
-      max-width: 1360px;
+      max-width: 1420px;
       margin: 18px auto 0;
       padding: 0 16px;
       display: flex;
@@ -443,7 +451,6 @@
       min-height: 38px;
     }
 
-    /* Karaoke Word-by-Word Highlighter Stage */
     .karaoke-box {
       background: #ffffff;
       border: 3px solid #bae6fd;
@@ -459,7 +466,7 @@
 
     .karaoke-word {
       font-family: var(--font-display);
-      font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+      font-size: clamp(1.1rem, 2.2vw, 1.48rem);
       padding: 3px 8px;
       border-radius: 10px;
       color: #334155;
@@ -477,11 +484,10 @@
       color: #ffffff;
       background: #ec4899;
       border-color: #be185d;
-      transform: scale(1.14) translateY(-2px);
+      transform: scale(1.12) translateY(-2px);
       box-shadow: 0 4px 0 #be185d;
     }
 
-    /* Custom Text Reader Box */
     .custom-reader-bar {
       display: flex;
       flex-wrap: wrap;
@@ -530,7 +536,7 @@
     }
 
     /* ========================================================================
-       6. TABLES 1 TO 15 SELECTOR GRID
+       6. TABLES 1 TO 20 SELECTOR GRID (EXPANDABLE UP TO 20 FOR 6TH–8TH)
        ======================================================================== */
     .selector-header {
       display: flex;
@@ -553,32 +559,26 @@
     .table-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
     @media (min-width: 640px) {
       .table-grid {
-        grid-template-columns: repeat(8, 1fr);
-      }
-    }
-
-    @media (min-width: 1080px) {
-      .table-grid {
-        grid-template-columns: repeat(15, 1fr);
+        grid-template-columns: repeat(10, 1fr);
       }
     }
 
     .table-num-btn {
       aspect-ratio: 1 / 1;
-      min-height: 58px;
-      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      min-height: 54px;
+      font-size: clamp(1.2rem, 1.8vw, 1.5rem);
       color: #ffffff;
-      border-radius: 18px;
+      border-radius: 16px;
       text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
     }
 
     .table-num-btn.selected {
-      transform: translateY(-4px) scale(1.08);
+      transform: translateY(-4px) scale(1.06);
       outline: 4px solid #1e293b;
       outline-offset: 2px;
       z-index: 2;
@@ -586,14 +586,14 @@
 
     .mastered-badge-mini {
       position: absolute;
-      top: -8px;
-      right: -6px;
+      top: -7px;
+      right: -5px;
       background: #fef08a;
       border: 2px solid #eab308;
       border-radius: 50%;
-      width: 24px;
-      height: 24px;
-      font-size: 13px;
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -628,7 +628,7 @@
     }
 
     .panel-heading {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: #1e293b;
       display: flex;
       align-items: center;
@@ -640,7 +640,7 @@
       color: #ffffff;
       padding: 2px 14px;
       border-radius: 999px;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
     }
 
     .table-controls {
@@ -703,7 +703,7 @@
 
     .eq-text {
       font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-size: clamp(1.3rem, 2.3vw, 1.7rem);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -736,11 +736,6 @@
       box-shadow: 0 3px 0 #cbd5e1;
     }
 
-    .eq-speak-btn:active {
-      transform: translateY(2px);
-    }
-
-    /* Visual Object Array Panel */
     .visual-panel {
       position: sticky;
       top: 96px;
@@ -768,10 +763,6 @@
       transition: transform 0.15s ease;
     }
 
-    .emoji-choice:hover {
-      transform: scale(1.12);
-    }
-
     .emoji-choice.active {
       background: #fef08a;
       border-color: #eab308;
@@ -790,20 +781,20 @@
 
     .visual-equation-big {
       font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
       color: #1e3a8a;
     }
 
     .visual-explanation {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: #475569;
       margin-top: 4px;
     }
 
     .array-stage {
-      min-height: 250px;
-      max-height: 440px;
+      min-height: 240px;
+      max-height: 430px;
       overflow-y: auto;
       background: #ffffff;
       border: 3px dashed #cbd5e1;
@@ -839,7 +830,7 @@
     }
 
     .array-item {
-      font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+      font-size: clamp(1.2rem, 2.1vw, 1.7rem);
       display: inline-block;
       animation: popIn 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
     }
@@ -860,10 +851,180 @@
     }
 
     /* ========================================================================
-       8. STAR QUIZ CHALLENGE VIEW
+       8. GRADES 1–8 TOPICS LAB (PATTERNS, RATIOS + 4 CORE TOPICS)
+       ======================================================================== */
+    .topics-selector-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 55%, #eef2ff 100%);
+      border: 3px solid #5eead4;
+    }
+
+    .topic-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .topic-pill-btn {
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: #f8fafc;
+      color: #1e293b;
+      border: 3px solid #cbd5e1;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      transition: all 0.14s ease;
+      min-height: 52px;
+    }
+
+    .topic-pill-btn:hover {
+      border-color: #14b8a6;
+      background: #f0fdfa;
+      transform: translateY(-2px);
+    }
+
+    .topic-pill-btn.active {
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      color: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 4px 0 #0f766e;
+    }
+
+    .topics-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 980px) {
+      .topics-workspace {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: start;
+      }
+    }
+
+    .lab-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .lab-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    .lab-field input, .lab-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.98rem;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 44px;
+    }
+
+    .sequence-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 14px 0;
+      padding: 14px;
+      background: #f8fafc;
+      border-radius: 18px;
+      border: 2px dashed #94a3b8;
+    }
+
+    .seq-tile {
+      min-width: 54px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 3px solid #3b82f6;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: #1e3a8a;
+      text-align: center;
+      box-shadow: 0 3px 0 #93c5fd;
+    }
+
+    .seq-tile.mystery {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #b45309;
+      cursor: pointer;
+    }
+
+    .steps-box {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-line {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #1e293b;
+      padding: 6px 10px;
+      background: #ffffff;
+      border-radius: 10px;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .ratio-bar-track {
+      height: 26px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0;
+      border: 2px solid #cbd5e1;
+    }
+
+    .ratio-seg-a {
+      background: #3b82f6;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.25s ease;
+    }
+
+    .ratio-seg-b {
+      background: #ec4899;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.25s ease;
+    }
+
+    /* ========================================================================
+       9. STAR QUIZ CHALLENGE VIEW
        ======================================================================== */
     .quiz-container {
-      max-width: 880px;
+      max-width: 920px;
       margin: 0 auto;
       width: 100%;
     }
@@ -896,8 +1057,8 @@
     }
 
     .scope-btn {
-      padding: 8px 14px;
-      font-size: 0.94rem;
+      padding: 8px 13px;
+      font-size: 0.9rem;
       background: #f1f5f9;
       color: #475569;
       box-shadow: 0 3px 0 #cbd5e1;
@@ -935,7 +1096,7 @@
       padding: 6px 14px;
       border-radius: 999px;
       font-weight: 900;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -969,7 +1130,7 @@
 
     .question-prompt {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-size: clamp(2rem, 5vw, 3.3rem);
       color: #1e293b;
       display: flex;
       align-items: center;
@@ -1036,7 +1197,7 @@
 
     .feedback-banner {
       min-height: 42px;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       margin-bottom: 16px;
       display: flex;
@@ -1058,11 +1219,12 @@
     }
 
     .answer-bubble {
-      min-height: 86px;
-      font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+      min-height: 82px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
       color: #ffffff;
       border-radius: 22px;
       text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+      padding: 8px 12px;
     }
 
     .answer-bubble.wrong {
@@ -1094,7 +1256,7 @@
     }
 
     /* ========================================================================
-       9. CLASSROOM ROSTER STRIP & LEADERBOARD / RANKINGS VIEW
+       10. CLASSROOM ROSTER STRIP & LEADERBOARD / RANKINGS VIEW
        ======================================================================== */
     .roster-strip-card {
       background: #ffffff;
@@ -1139,11 +1301,6 @@
       transition: all 0.14s ease;
     }
 
-    .roster-chip:hover {
-      border-color: #3b82f6;
-      background: #eff6ff;
-    }
-
     .roster-chip.active {
       background: #dcfce7;
       border-color: #22c55e;
@@ -1151,7 +1308,7 @@
     }
 
     .leaderboard-wrap {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       width: 100%;
       display: flex;
@@ -1209,9 +1366,9 @@
     }
 
     .filter-pill {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
       border: 2px solid rgba(255, 255, 255, 0.32);
@@ -1286,10 +1443,7 @@
       background: linear-gradient(180deg, #fffbeb 0%, #ffffff 65%);
     }
 
-    .podium-crown {
-      font-size: 2.2rem;
-      line-height: 1;
-    }
+    .podium-crown { font-size: 2.2rem; line-height: 1; }
 
     .podium-avatar {
       width: 74px;
@@ -1326,11 +1480,7 @@
     .podium-2 .podium-rank-tag { background: #64748b; }
     .podium-3 .podium-rank-tag { background: #d97706; }
 
-    .podium-name {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      color: #1e293b;
-    }
+    .podium-name { font-family: var(--font-display); font-size: 1.3rem; color: #1e293b; }
 
     .podium-stars {
       font-size: 1.3rem;
@@ -1407,11 +1557,7 @@
     .rank-2 { background: #cbd5e1; color: #1e293b; }
     .rank-3 { background: #fdba74; color: #7c2d12; }
 
-    .student-cell {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .student-cell { display: flex; align-items: center; gap: 10px; }
 
     .table-avatar {
       width: 42px;
@@ -1458,12 +1604,8 @@
       cursor: pointer;
     }
 
-    .btn-remove-student:hover {
-      background: #fecaca;
-    }
-
     /* ========================================================================
-       10. REGISTRATION MODAL, TOAST & CONFETTI
+       11. REGISTRATION MODAL, TOAST & CONFETTI
        ======================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1520,10 +1662,7 @@
       box-shadow: 0 4px 0 var(--blue-700);
     }
 
-    .form-group {
-      margin-bottom: 15px;
-      text-align: left;
-    }
+    .form-group { margin-bottom: 15px; text-align: left; }
 
     .form-label {
       display: block;
@@ -1553,9 +1692,7 @@
     }
 
     @media (min-width: 520px) {
-      .form-row-2 {
-        grid-template-columns: 1.35fr 0.65fr;
-      }
+      .form-row-2 { grid-template-columns: 1.35fr 0.65fr; }
     }
 
     .avatar-grid {
@@ -1576,10 +1713,6 @@
       align-items: center;
       justify-content: center;
       transition: transform 0.12s ease;
-    }
-
-    .avatar-option:hover {
-      transform: scale(1.08);
     }
 
     .avatar-option.selected {
@@ -1610,12 +1743,6 @@
       flex-direction: column;
       align-items: center;
       gap: 6px;
-    }
-
-    .roster-card:hover {
-      border-color: #3b82f6;
-      background: #eff6ff;
-      transform: translateY(-2px);
     }
 
     .roster-card.current {
@@ -1651,10 +1778,7 @@
 </head>
 <body>
 
-  <!-- Confetti Overlay -->
   <canvas id="confetti-canvas"></canvas>
-
-  <!-- Toast Banner (No alert/confirm dialogs used anywhere) -->
   <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
   <!-- ========================================================================
@@ -1663,22 +1787,25 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">🦁</div>
+        <div class="brand-logo" aria-hidden="true">🧮</div>
         <div class="brand-title">
-          <h1>Magic Math Tables (1–15) — Read-Aloud Classroom Edition</h1>
-          <div class="brand-subtitle">Primary Grades (Nursery to 2nd Primary) • Karaoke Read-Aloud &amp; Ranks</div>
+          <h1>Magic Math Studio (Nursery–8th Standard)</h1>
+          <div class="brand-subtitle">Tables (1–20), Patterns, Ratios &amp; 4 Core Topics • Read-Aloud &amp; Ranks</div>
         </div>
       </div>
 
       <nav class="nav-tabs" role="tablist" aria-label="Main Modes">
         <button id="tab-learn" class="btn-3d nav-tab active-learn" role="tab" aria-selected="true">
-          📖 Learn &amp; Explore
+          📖 Tables Studio
+        </button>
+        <button id="tab-topics" class="btn-3d nav-tab" role="tab" aria-selected="false">
+          🧩 Grades 1–8 Topics (6)
         </button>
         <button id="tab-quiz" class="btn-3d nav-tab" role="tab" aria-selected="false">
           🎮 Star Quiz
         </button>
         <button id="tab-board" class="btn-3d nav-tab" role="tab" aria-selected="false">
-          🏆 Leaderboard &amp; Ranks
+          🏆 Leaderboard
         </button>
       </nav>
 
@@ -1687,7 +1814,7 @@
           <div id="header-avatar" class="pill-avatar">🦁</div>
           <div class="pill-info">
             <span id="header-name" class="pill-name">Guest Explorer</span>
-            <span id="header-stats" class="pill-meta">2nd Primary • ⭐ 0</span>
+            <span id="header-stats" class="pill-meta">8th Standard • ⭐ 0</span>
           </div>
         </button>
 
@@ -1713,35 +1840,22 @@
         </div>
 
         <div class="tts-controls-group">
-          <button id="btn-tts-play" class="btn-3d btn-tts-play" title="Play / Resume Read-Aloud">
-            ▶️ Read
-          </button>
-          <button id="btn-tts-pause" class="btn-3d btn-tts-pause" title="Pause / Resume Speech" disabled>
-            ⏸️ Pause
-          </button>
-          <button id="btn-tts-next" class="btn-3d btn-tts-next" title="Read Next Step">
-            ⏭️ Next
-          </button>
-          <button id="btn-tts-stop" class="btn-3d btn-tts-stop" title="Stop Read-Aloud" disabled>
-            ⏹️ Stop
-          </button>
+          <button id="btn-tts-play" class="btn-3d btn-tts-play" title="Play / Resume Read-Aloud">▶️ Read</button>
+          <button id="btn-tts-pause" class="btn-3d btn-tts-pause" title="Pause / Resume Speech" disabled>⏸️ Pause</button>
+          <button id="btn-tts-next" class="btn-3d btn-tts-next" title="Read Next Step">⏭️ Next</button>
+          <button id="btn-tts-stop" class="btn-3d btn-tts-stop" title="Stop Read-Aloud" disabled>⏹️ Stop</button>
         </div>
       </div>
 
-      <!-- Karaoke Word-by-Word Highlighter -->
       <div id="karaoke-box" class="karaoke-box" aria-live="polite" aria-label="Spoken words highlighter">
-        <span class="karaoke-word active-word">Tap</span>
-        <span class="karaoke-word">any</span>
-        <span class="karaoke-word">table</span>
-        <span class="karaoke-word">row</span>
+        <span class="karaoke-word active-word">Welcome</span>
         <span class="karaoke-word">to</span>
-        <span class="karaoke-word">hear</span>
-        <span class="karaoke-word">it</span>
-        <span class="karaoke-word">read</span>
-        <span class="karaoke-word">aloud!</span>
+        <span class="karaoke-word">Nursery–8th</span>
+        <span class="karaoke-word">Standard</span>
+        <span class="karaoke-word">Read-Aloud</span>
+        <span class="karaoke-word">Math!</span>
       </div>
 
-      <!-- Voice & Speed Controls -->
       <div class="tts-settings-row">
         <div class="speed-group" role="group" aria-label="Reading Speed">
           <span class="speed-label">🐢/🐇 Speed:</span>
@@ -1758,14 +1872,13 @@
         </div>
       </div>
 
-      <!-- Custom Phrase / Any Text Reader Box -->
       <div class="custom-reader-bar">
         <input
           id="custom-read-input"
           class="custom-reader-input"
           type="text"
-          maxlength="220"
-          placeholder="Type any math sentence or word to read aloud (e.g., 4 times 5 equals 20)..."
+          maxlength="240"
+          placeholder="Type any math sentence, ratio, formula, or pattern to read aloud..."
           aria-label="Custom text to read aloud"
         />
         <button id="btn-read-custom" class="btn-3d" style="background:#8b5cf6; color:#ffffff; padding:10px 18px; font-size:0.98rem; box-shadow:0 4px 0 #6d28d9;">
@@ -1775,9 +1888,9 @@
 
       <div class="sample-phrases" aria-label="Sample phrases to read aloud">
         <span style="font-size:0.8rem; font-weight:900; color:#64748b; align-self:center;">Quick Phrases:</span>
-        <button type="button" class="sample-chip" data-phrase="2 groups of 5 stars make 10 stars altogether!">2 groups of 5 = 10</button>
-        <button type="button" class="sample-chip" data-phrase="Counting by 5s: 5, 10, 15, 20, 25, 30!">Count by 5s</button>
-        <button type="button" class="sample-chip" data-phrase="You are a super smart primary math star!">Encouragement</button>
+        <button type="button" class="sample-chip" data-phrase="Ratio 3 is to 5 equals 60 percent!">Ratio &amp; %</button>
+        <button type="button" class="sample-chip" data-phrase="Pattern 2, 6, 18, 54 multiplies by 3 each step!">Geometric Pattern</button>
+        <button type="button" class="sample-chip" data-phrase="Area of a circle is pi r squared, and volume of a cylinder is pi r squared h.">Mensuration</button>
       </div>
     </section>
 
@@ -1787,7 +1900,7 @@
     <section class="roster-strip-card" aria-label="Classroom Roster Quick Switch">
       <div class="roster-strip-header">
         <div style="font-family:var(--font-display); font-size:1.12rem; color:#1e293b;">
-          🏫 Classroom Roster (Tap to Switch Student):
+          🏫 Classroom Roster (Nursery–8th Standard • Tap to Switch):
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="btn-quick-register" class="btn-3d" style="background:#3b82f6; color:#ffffff; padding:7px 14px; font-size:0.88rem; box-shadow:0 3px 0 #1d4ed8;">
@@ -1802,26 +1915,28 @@
     </section>
 
     <!-- ======================================================================
-         3. TABLES 1 TO 15 SELECTOR GRID (LEARN & QUIZ MODES)
+         3. TABLES 1 TO 20 SELECTOR GRID (EXPANDABLE UP TO 20)
          ====================================================================== -->
-    <section id="section-table-selector" class="card" aria-label="Multiplication Tables 1 to 15">
+    <section id="section-table-selector" class="card" aria-label="Multiplication Tables 1 to 20">
       <div class="selector-header">
         <div class="selector-title">
-          <span>🎯 Choose a Table (1 to 15):</span>
+          <span>🎯 Choose a Multiplication Table (1 to 20):</span>
         </div>
-        <div style="font-size: 0.92rem; font-weight: 800; color: #475569;">
-          Selected: <strong id="label-selected-table" style="color: #2563eb;">Table of 2</strong>
-          <span style="margin-left: 10px; color: #ca8a04;">(⭐ = Mastered)</span>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:0.9rem; font-weight:800; color:#475569;">
+          <span>Selected: <strong id="label-selected-table" style="color:#2563eb;">Table of 2</strong></span>
+          <button id="btn-toggle-table-span" class="btn-3d" style="background:#eff6ff; color:#1d4ed8; border:2px solid #93c5fd; padding:5px 11px; min-height:34px; font-size:0.82rem;">
+            Showing 1–20 (Tap for 1–15)
+          </button>
+          <span style="color:#ca8a04;">(⭐ = Mastered)</span>
         </div>
       </div>
       <div id="table-grid" class="table-grid"></div>
     </section>
 
     <!-- ======================================================================
-         4. VIEW 1: LEARN & EXPLORE MODE
+         4. VIEW 1: TABLES STUDIO (LEARN & EXPLORE MODE)
          ====================================================================== -->
     <section id="view-learn" class="learn-layout">
-      <!-- Left: Equations List -->
       <div class="card">
         <div class="panel-top">
           <h2 class="panel-heading">
@@ -1829,19 +1944,14 @@
           </h2>
 
           <div class="table-controls">
-            <button id="btn-toggle-max" class="btn-3d btn-range">
-              🔢 Up to ×10
-            </button>
-            <button id="btn-read-all" class="btn-3d btn-read-all">
-              ▶️ Read Full Table
-            </button>
+            <button id="btn-toggle-max" class="btn-3d btn-range">🔢 Up to ×10</button>
+            <button id="btn-read-all" class="btn-3d btn-read-all">▶️ Read Full Table</button>
           </div>
         </div>
 
         <div id="equations-list" class="equations-list" role="list"></div>
       </div>
 
-      <!-- Right: Visual Equal Groups Array -->
       <div class="card visual-panel">
         <div class="panel-top">
           <h2 class="panel-heading">👀 See &amp; Count Groups</h2>
@@ -1868,18 +1978,51 @@
     </section>
 
     <!-- ======================================================================
-         5. VIEW 2: STAR QUIZ CHALLENGE MODE
+         5. VIEW 2: GRADES 1–8 TOPICS LAB (PATTERNS, RATIOS + 4 OTHER TOPICS)
+         ====================================================================== -->
+    <section id="view-topics" class="hidden" style="display:flex; flex-direction:column; gap:20px;">
+      <div class="card topics-selector-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="font-size:1.45rem; color:#0f766e;">🧩 Grades 1–8 Interactive Topics Lab</h2>
+            <p style="font-size:0.92rem; font-weight:800; color:#475569;">
+              Includes <strong>Patterns</strong>, <strong>Ratios &amp; Proportions</strong>, plus <strong>4 core upper-elementary &amp; middle-school topics</strong> with step-by-step read-aloud.
+            </p>
+          </div>
+          <button id="btn-read-topic-steps" class="btn-3d" style="background:#0d9488; color:#ffffff; padding:9px 16px; font-size:0.92rem; box-shadow:0 4px 0 #0f766e;">
+            🔊 Read Topic &amp; Steps Aloud
+          </button>
+        </div>
+
+        <div class="topic-pills-grid" role="tablist" aria-label="Six Math Topics">
+          <button type="button" class="topic-pill-btn active" data-topic="patterns">1️⃣ Patterns &amp; Sequences</button>
+          <button type="button" class="topic-pill-btn" data-topic="ratios">2️⃣ Ratios &amp; Proportions</button>
+          <button type="button" class="topic-pill-btn" data-topic="fractions">3️⃣ Fractions, Decimals &amp; %</button>
+          <button type="button" class="topic-pill-btn" data-topic="exponents">4️⃣ Integers, Powers &amp; Roots</button>
+          <button type="button" class="topic-pill-btn" data-topic="algebra">5️⃣ Algebra &amp; Linear Equations</button>
+          <button type="button" class="topic-pill-btn" data-topic="mensuration">6️⃣ Perimeter, Area &amp; Volume</button>
+        </div>
+      </div>
+
+      <div class="topics-workspace">
+        <div id="topic-interactive-panel" class="card"></div>
+        <div class="card" style="border-color:#93c5fd;">
+          <h3 style="font-size:1.25rem; color:#1e3a8a; margin-bottom:10px;">📝 Step-by-Step Worked Explanation</h3>
+          <div id="topic-steps-container" class="steps-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. VIEW 3: STAR QUIZ CHALLENGE MODE (TABLES + 6 TOPICS UP TO 8TH STD)
          ====================================================================== -->
     <section id="view-quiz" class="quiz-container hidden">
       <div class="quiz-card">
         <div class="quiz-top-bar">
           <div class="quiz-scope-group">
-            <button id="btn-scope-single" class="btn-3d scope-btn active">
-              🎯 Table <span id="quiz-scope-table">2</span> Only
-            </button>
-            <button id="btn-scope-mix" class="btn-3d scope-btn">
-              🌈 All 1–15 Mix
-            </button>
+            <button id="btn-scope-single" class="btn-3d scope-btn active">🎯 Table <span id="quiz-scope-table">2</span></button>
+            <button id="btn-scope-mix" class="btn-3d scope-btn">🌈 All Tables Mix</button>
+            <button id="btn-scope-topics" class="btn-3d scope-btn">🧩 Grades 1–8 Topics Quiz</button>
             <label class="auto-read-toggle">
               <input id="chk-auto-read-q" type="checkbox" checked />
               <span>🎙️ Auto-Read</span>
@@ -1904,26 +2047,17 @@
             </div>
 
             <div class="quiz-actions-row">
-              <button id="btn-quiz-speak" class="btn-3d btn-speak-q">
-                🔊 Read Question Aloud
-              </button>
-              <button id="btn-quiz-hint" class="btn-3d btn-hint">
-                💡 Visual Hint &amp; Read
-              </button>
+              <button id="btn-quiz-speak" class="btn-3d btn-speak-q">🔊 Read Question Aloud</button>
+              <button id="btn-quiz-hint" class="btn-3d btn-hint">💡 Visual Hint &amp; Read</button>
             </div>
 
             <div id="quiz-hint-drawer" class="quiz-hint-drawer">
-              <div id="quiz-hint-text" style="font-weight:900; color:#854d0e; margin-bottom:8px;">
-                Count the groups below!
-              </div>
+              <div id="quiz-hint-text" style="font-weight:900; color:#854d0e; margin-bottom:8px;">Count the groups below!</div>
               <div id="quiz-hint-stage" class="array-stage" style="min-height:130px; max-height:230px;"></div>
             </div>
           </div>
 
-          <div id="quiz-feedback" class="feedback-banner" aria-live="polite">
-            Tap the right answer bubble! (+10 ⭐)
-          </div>
-
+          <div id="quiz-feedback" class="feedback-banner" aria-live="polite">Tap the right answer bubble! (+10 ⭐)</div>
           <div id="quiz-answers" class="answers-grid"></div>
         </div>
 
@@ -1946,13 +2080,13 @@
     </section>
 
     <!-- ======================================================================
-         6. VIEW 3: LIVE LEADERBOARD & RANKINGS
+         7. VIEW 4: LIVE LEADERBOARD & RANKINGS (NURSERY–8TH STANDARD)
          ====================================================================== -->
     <section id="view-board" class="leaderboard-wrap hidden">
       <div class="lb-header-card">
         <div class="lb-top-flex">
           <div class="lb-title-group">
-            <h2>🏆 Classroom Leaderboard &amp; Ranks</h2>
+            <h2>🏆 Classroom Leaderboard &amp; Ranks (Nursery–8th)</h2>
             <p>Saved locally in browser • Earn stars in Quiz Mode to unlock Rank Badges!</p>
           </div>
 
@@ -1967,11 +2101,11 @@
         </div>
 
         <div class="lb-controls-row">
-          <div class="grade-filter-bar" role="group" aria-label="Filter Leaderboard by Grade">
-            <button class="btn-3d filter-pill active" data-grade="ALL">🌈 All Grades</button>
+          <div class="grade-filter-bar" role="group" aria-label="Filter Leaderboard by Grade Band">
+            <button class="btn-3d filter-pill active" data-grade="ALL">🌈 All Classes</button>
             <button class="btn-3d filter-pill" data-grade="Pre-Primary">🧸 Pre-Primary</button>
-            <button class="btn-3d filter-pill" data-grade="1st Primary">📗 1st Primary</button>
-            <button class="btn-3d filter-pill" data-grade="2nd Primary">📘 2nd Primary</button>
+            <button class="btn-3d filter-pill" data-grade="Primary (1–5)">📗 1st–5th</button>
+            <button class="btn-3d filter-pill" data-grade="Middle (6–8)">🎓 6th–8th</button>
           </div>
 
           <div style="display:flex; align-items:center; gap:8px;">
@@ -1985,10 +2119,8 @@
         </div>
       </div>
 
-      <!-- Top 3 Champions Podium -->
       <div id="podium-container" class="podium-grid"></div>
 
-      <!-- Full Ranked Roster Table -->
       <div class="lb-table-card">
         <h3 style="font-size:1.25rem; color:#1e293b; margin-bottom:8px;">📋 Full Classroom Standings</h3>
         <table class="lb-table" aria-label="Student Rankings Table">
@@ -2011,7 +2143,7 @@
   </main>
 
   <!-- ========================================================================
-       STUDENT REGISTRATION & ROSTER MODAL
+       STUDENT REGISTRATION & ROSTER MODAL (NURSERY THROUGH 8TH STANDARD)
        ======================================================================== -->
   <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
     <div class="modal-card">
@@ -2023,34 +2155,36 @@
       </div>
 
       <div class="modal-tabs">
-        <button id="mtab-register" class="btn-3d modal-tab-btn active">
-          ✨ Register Student
-        </button>
-        <button id="mtab-roster" class="btn-3d modal-tab-btn">
-          🏫 Switch Student
-        </button>
+        <button id="mtab-register" class="btn-3d modal-tab-btn active">✨ Register Student</button>
+        <button id="mtab-roster" class="btn-3d modal-tab-btn">🏫 Switch Student</button>
       </div>
 
       <form id="form-register">
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label" for="reg-name">Student Name *</label>
-            <input id="reg-name" class="form-input" type="text" maxlength="24" placeholder="e.g., Meera Nair" required />
+            <input id="reg-name" class="form-input" type="text" maxlength="24" placeholder="e.g., Zoya Bhat" required />
           </div>
           <div class="form-group">
             <label class="form-label" for="reg-roll">Roll Number</label>
-            <input id="reg-roll" class="form-input" type="text" maxlength="10" placeholder="e.g., 08" />
+            <input id="reg-roll" class="form-input" type="text" maxlength="10" placeholder="e.g., 12" />
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="reg-grade">Class / Grade *</label>
+          <label class="form-label" for="reg-grade">Class / Standard (Nursery to 8th Standard) *</label>
           <select id="reg-grade" class="form-select">
             <option value="Nursery">🧸 Nursery</option>
             <option value="LKG">🎨 LKG</option>
             <option value="UKG">🚀 UKG</option>
-            <option value="1st Primary">📗 1st Primary</option>
-            <option value="2nd Primary" selected>📘 2nd Primary</option>
+            <option value="1st Standard">📗 1st Standard</option>
+            <option value="2nd Standard">📘 2nd Standard</option>
+            <option value="3rd Standard">📙 3rd Standard</option>
+            <option value="4th Standard">📒 4th Standard</option>
+            <option value="5th Standard">📕 5th Standard</option>
+            <option value="6th Standard">🔬 6th Standard</option>
+            <option value="7th Standard">📐 7th Standard</option>
+            <option value="8th Standard" selected>🎓 8th Standard</option>
           </select>
         </div>
 
@@ -2079,16 +2213,13 @@
   </div>
 
   <!-- ========================================================================
-       APPLICATION SCRIPT: TTS + KARAOKE + ROSTER + LEADERBOARD + TABLES & QUIZ
+       APPLICATION SCRIPT: TTS + KARAOKE + TABLES (1–20) + 6 TOPICS + QUIZ + BOARD
        ======================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      // ======================================================================
-      // 1. CONSTANTS & STORAGE KEYS
-      // ======================================================================
-      const STORAGE_KEY = 'magic_math_tables_1_15_classroom_v1';
+      const STORAGE_KEY = 'magic_math_studio_1_8th_v2';
 
       const AVATARS = [
         '🦁', '🐼', '🐯', '🐰', '🚀', '🦄',
@@ -2096,21 +2227,26 @@
       ];
 
       const BUTTON_THEMES = [
-        { bg: '#ef4444', shadow: '#b91c1c' }, // 1
-        { bg: '#f97316', shadow: '#c2410c' }, // 2
-        { bg: '#f59e0b', shadow: '#b45309' }, // 3
-        { bg: '#84cc16', shadow: '#4d7c0f' }, // 4
-        { bg: '#10b981', shadow: '#047857' }, // 5
-        { bg: '#06b6d4', shadow: '#0e7490' }, // 6
-        { bg: '#3b82f6', shadow: '#1d4ed8' }, // 7
-        { bg: '#6366f1', shadow: '#4338ca' }, // 8
-        { bg: '#8b5cf6', shadow: '#6d28d9' }, // 9
-        { bg: '#d946ef', shadow: '#a21caf' }, // 10
-        { bg: '#ec4899', shadow: '#be185d' }, // 11
-        { bg: '#f43f5e', shadow: '#be123c' }, // 12
-        { bg: '#14b8a6', shadow: '#0f766e' }, // 13
-        { bg: '#0ea5e9', shadow: '#0369a1' }, // 14
-        { bg: '#a855f7', shadow: '#7e22ce' }  // 15
+        { bg: '#ef4444', shadow: '#b91c1c' },
+        { bg: '#f97316', shadow: '#c2410c' },
+        { bg: '#f59e0b', shadow: '#b45309' },
+        { bg: '#84cc16', shadow: '#4d7c0f' },
+        { bg: '#10b981', shadow: '#047857' },
+        { bg: '#06b6d4', shadow: '#0e7490' },
+        { bg: '#3b82f6', shadow: '#1d4ed8' },
+        { bg: '#6366f1', shadow: '#4338ca' },
+        { bg: '#8b5cf6', shadow: '#6d28d9' },
+        { bg: '#d946ef', shadow: '#a21caf' },
+        { bg: '#ec4899', shadow: '#be185d' },
+        { bg: '#f43f5e', shadow: '#be123c' },
+        { bg: '#14b8a6', shadow: '#0f766e' },
+        { bg: '#0ea5e9', shadow: '#0369a1' },
+        { bg: '#a855f7', shadow: '#7e22ce' },
+        { bg: '#e11d48', shadow: '#9f1239' },
+        { bg: '#059669', shadow: '#065f46' },
+        { bg: '#2563eb', shadow: '#1e40af' },
+        { bg: '#7c3aed', shadow: '#5b21b6' },
+        { bg: '#c026d3', shadow: '#86198f' }
       ];
 
       const EMOJI_NAMES = {
@@ -2121,101 +2257,132 @@
         '🧁': 'cupcakes'
       };
 
+      const PRE_PRIMARY_GRADES = ['Nursery', 'LKG', 'UKG'];
+      const PRIMARY_GRADES = ['1st Standard', '2nd Standard', '3rd Standard', '4th Standard', '5th Standard', '1st Primary', '2nd Primary'];
+      const MIDDLE_GRADES = ['6th Standard', '7th Standard', '8th Standard'];
+
       function createSeedStudents() {
         return [
           {
             id: 'stu-aarav',
             name: 'Aarav K.',
-            grade: '2nd Primary',
+            grade: '8th Standard',
             rollNo: '04',
             avatar: '🚀',
-            stars: 340,
-            quizzesWon: 4,
-            totalAnswered: 35,
-            correctAnswered: 32,
-            masteredTables: [1, 2, 3, 4, 5, 10]
+            stars: 420,
+            quizzesWon: 5,
+            totalAnswered: 45,
+            correctAnswered: 41,
+            masteredTables: [1, 2, 3, 4, 5, 10, 12, 15]
           },
           {
             id: 'stu-ananya',
             name: 'Ananya M.',
-            grade: '2nd Primary',
+            grade: '7th Standard',
             rollNo: '09',
             avatar: '🦄',
-            stars: 290,
-            quizzesWon: 3,
-            totalAnswered: 30,
-            correctAnswered: 27,
-            masteredTables: [1, 2, 5, 10, 11]
+            stars: 340,
+            quizzesWon: 4,
+            totalAnswered: 36,
+            correctAnswered: 32,
+            masteredTables: [1, 2, 5, 10, 11, 14]
           },
           {
             id: 'stu-kabir',
             name: 'Kabir S.',
-            grade: '1st Primary',
+            grade: '5th Standard',
             rollNo: '14',
             avatar: '🐯',
-            stars: 215,
-            quizzesWon: 2,
-            totalAnswered: 22,
-            correctAnswered: 19,
-            masteredTables: [1, 2, 3, 5]
+            stars: 245,
+            quizzesWon: 3,
+            totalAnswered: 25,
+            correctAnswered: 22,
+            masteredTables: [1, 2, 3, 5, 8]
           },
           {
             id: 'stu-diya',
             name: 'Diya R.',
-            grade: '1st Primary',
+            grade: '6th Standard',
             rollNo: '07',
             avatar: '🐬',
-            stars: 160,
+            stars: 185,
             quizzesWon: 2,
-            totalAnswered: 18,
-            correctAnswered: 15,
-            masteredTables: [1, 2, 10]
+            totalAnswered: 20,
+            correctAnswered: 17,
+            masteredTables: [1, 2, 6, 10]
           },
           {
             id: 'stu-vihaan',
             name: 'Vihaan P.',
-            grade: 'UKG',
+            grade: '2nd Standard',
             rollNo: '02',
             avatar: '🦖',
-            stars: 95,
+            stars: 110,
             quizzesWon: 1,
-            totalAnswered: 10,
-            correctAnswered: 9,
-            masteredTables: [1, 2]
+            totalAnswered: 12,
+            correctAnswered: 11,
+            masteredTables: [1, 2, 5]
           }
         ];
       }
 
-      // ======================================================================
-      // 2. APPLICATION STATE
-      // ======================================================================
       const seedList = createSeedStudents();
       const state = {
-        activeTab: 'learn',         // 'learn' | 'quiz' | 'board'
-        selectedTable: 2,           // 1..15
-        selectedMultiplier: 1,      // 1..12
-        maxMultiplier: 10,          // 10 or 12
+        activeTab: 'learn',
+        maxTableSpan: 20,
+        selectedTable: 2,
+        selectedMultiplier: 1,
+        maxMultiplier: 10,
         selectedEmoji: '⭐',
         soundEnabled: true,
-        speechRate: 0.95,           // 0.72 (Slow) | 0.95 (Normal) | 1.22 (Fast)
+        speechRate: 0.95,
         selectedVoiceURI: '',
         selectedAvatar: '🦁',
 
-        // Read-Aloud Queue & Session State
+        activeTopic: 'patterns',
+        patternType: 'arithmetic',
+        patternStart: 3,
+        patternStep: 4,
+        patternTerms: 7,
+        patternRevealMissing: false,
+
+        ratioA: 3,
+        ratioB: 5,
+        ratioScale: 4,
+        ratioTotalQty: 64,
+
+        fracNum: 3,
+        fracDen: 4,
+        pctOfValue: 240,
+
+        baseNum: 2,
+        expPower: 5,
+        intA: -14,
+        intB: 9,
+
+        algA: 3,
+        algB: 7,
+        algC: 28,
+
+        shapeType: 'cylinder',
+        dim1: 7,
+        dim2: 10,
+
+        speechSessionId: 0,
         readQueue: [],
         queueIndex: -1,
-        readMode: 'idle',           // 'idle' | 'speaking' | 'paused'
+        readMode: 'idle',
         fallbackTimer: null,
         wordPulseTimer: null,
         currentUtterance: null,
+        lastTopicSpokenText: '',
 
-        // Students & Active Student
         students: seedList,
         currentStudentId: 'stu-aarav',
         guestProfile: {
           id: 'guest-local',
           name: 'Guest Explorer',
-          grade: '2nd Primary',
+          grade: '8th Standard',
           rollNo: '—',
           avatar: '🦁',
           stars: 0,
@@ -2226,25 +2393,21 @@
           isGuest: true
         },
 
-        // Quiz State
-        quizMixAll: false,
+        quizMode: 'single',
         quizQuestionIndex: 1,
         quizStreak: 0,
         roundStarsEarned: 0,
         roundCorrectCount: 0,
         tableCorrectTracker: {},
-        currentQ: { a: 2, b: 3, answer: 6 },
+        currentQ: { a: 2, b: 3, answer: 6, promptHtml: '', spokenText: '', hintText: '', displayAnswer: '6' },
         questionLocked: false,
 
-        // Leaderboard Filters
         leaderboardGradeFilter: 'ALL',
         leaderboardSortBy: 'stars'
       };
 
       function getCurrentStudent() {
-        if (state.currentStudentId === 'guest-local') {
-          return state.guestProfile;
-        }
+        if (state.currentStudentId === 'guest-local') return state.guestProfile;
         const found = state.students.find(s => s.id === state.currentStudentId);
         if (found) return found;
         state.currentStudentId = 'guest-local';
@@ -2253,18 +2416,16 @@
 
       function saveToStorage() {
         try {
-          const payload = {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
             students: state.students,
             currentStudentId: state.currentStudentId,
             guestProfile: state.guestProfile,
             speechRate: state.speechRate,
             selectedVoiceURI: state.selectedVoiceURI,
-            soundEnabled: state.soundEnabled
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        } catch (err) {
-          console.warn('Could not write to localStorage:', err);
-        }
+            soundEnabled: state.soundEnabled,
+            maxTableSpan: state.maxTableSpan
+          }));
+        } catch (err) {}
       }
 
       function loadFromStorage() {
@@ -2272,32 +2433,16 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.students) && parsed.students.length > 0) {
-            state.students = parsed.students;
-          }
-          if (parsed.currentStudentId) {
-            state.currentStudentId = parsed.currentStudentId;
-          }
-          if (parsed.guestProfile) {
-            state.guestProfile = { ...state.guestProfile, ...parsed.guestProfile };
-          }
-          if (typeof parsed.speechRate === 'number') {
-            state.speechRate = parsed.speechRate;
-          }
-          if (typeof parsed.selectedVoiceURI === 'string') {
-            state.selectedVoiceURI = parsed.selectedVoiceURI;
-          }
-          if (typeof parsed.soundEnabled === 'boolean') {
-            state.soundEnabled = parsed.soundEnabled;
-          }
-        } catch (err) {
-          console.warn('Could not read from localStorage:', err);
-        }
+          if (Array.isArray(parsed.students) && parsed.students.length > 0) state.students = parsed.students;
+          if (parsed.currentStudentId) state.currentStudentId = parsed.currentStudentId;
+          if (parsed.guestProfile) state.guestProfile = { ...state.guestProfile, ...parsed.guestProfile };
+          if (typeof parsed.speechRate === 'number') state.speechRate = parsed.speechRate;
+          if (typeof parsed.selectedVoiceURI === 'string') state.selectedVoiceURI = parsed.selectedVoiceURI;
+          if (typeof parsed.soundEnabled === 'boolean') state.soundEnabled = parsed.soundEnabled;
+          if (parsed.maxTableSpan === 15 || parsed.maxTableSpan === 20) state.maxTableSpan = parsed.maxTableSpan;
+        } catch (err) {}
       }
 
-      // ======================================================================
-      // 3. RANK BADGES & ACCURACY HELPERS
-      // ======================================================================
       function getRankTitleBadge(stars) {
         if (stars >= 500) return { label: 'Grand Champion', icon: '👑', bg: '#fef08a', color: '#854d0e' };
         if (stars >= 300) return { label: 'Math Wizard', icon: '🧙‍♂️', bg: '#ede9fe', color: '#5b21b6' };
@@ -2307,18 +2452,26 @@
       }
 
       function calcAccuracyValue(student) {
-        if (!student.totalAnswered || student.totalAnswered === 0) return 0;
+        if (!student.totalAnswered) return 0;
         return Math.min(100, Math.max(0, Math.round(((student.correctAnswered || 0) / student.totalAnswered) * 100)));
       }
 
       function calcAccuracyText(student) {
-        if (!student.totalAnswered || student.totalAnswered === 0) return '—';
+        if (!student.totalAnswered) return '—';
         return `${calcAccuracyValue(student)}%`;
       }
 
-      // ======================================================================
-      // 4. WEB AUDIO EFFECTS & FULL READ-ALOUD TTS ENGINE WITH KARAOKE
-      // ======================================================================
+      function gcd(a, b) {
+        let x = Math.abs(Math.round(a));
+        let y = Math.abs(Math.round(b));
+        while (y !== 0) {
+          const t = y;
+          y = x % y;
+          x = t;
+        }
+        return x || 1;
+      }
+
       let audioCtx = null;
       const hasSpeechSynthesis = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
       let availableVoices = [];
@@ -2332,7 +2485,6 @@
           }
           if (!audioCtx) return;
           if (audioCtx.state === 'suspended') audioCtx.resume();
-
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -2355,8 +2507,7 @@
             osc.start(now);
             osc.stop(now + 0.045);
           } else if (type === 'correct') {
-            const notes = [523.25, 659.25, 783.99, 1046.5];
-            notes.forEach((freq, idx) => {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
               const o = audioCtx.createOscillator();
               const g = audioCtx.createGain();
               o.type = 'triangle';
@@ -2377,38 +2528,29 @@
             osc.start(now);
             osc.stop(now + 0.24);
           }
-        } catch (e) {
-          // Ignore audio context errors
-        }
+        } catch (e) {}
       }
 
       function populateVoiceList() {
         const select = document.getElementById('voice-select');
         const noteEl = document.getElementById('tts-capability-note');
-
         if (!hasSpeechSynthesis) {
-          noteEl.textContent = 'Visual + Chime Read-Aloud Tracker active (Browser Speech API unavailable).';
+          noteEl.textContent = 'Visual + Chime Read-Aloud Tracker active.';
           return;
         }
-
         availableVoices = window.speechSynthesis.getVoices() || [];
         const currentVal = state.selectedVoiceURI;
         select.innerHTML = '<option value="">Auto-Pick Kid-Friendly Voice</option>';
-
         availableVoices.forEach((v, idx) => {
           const opt = document.createElement('option');
           opt.value = v.voiceURI || `${v.name}-${idx}`;
           opt.textContent = `${v.name} (${v.lang})`;
           select.appendChild(opt);
         });
-
-        if (currentVal) {
-          select.value = currentVal;
-        }
-
+        if (currentVal) select.value = currentVal;
         noteEl.textContent = availableVoices.length > 0
-          ? `${availableVoices.length} voice(s) ready • Tap Read on any row or phrase`
-          : 'Tap Read to activate browser speech & karaoke highlighter';
+          ? `${availableVoices.length} voice(s) ready • Karaoke word highlighter active`
+          : 'Tap Read to activate speech & karaoke highlighter';
       }
 
       function pickPreferredVoice() {
@@ -2417,8 +2559,8 @@
           const matched = availableVoices.find((v, idx) => (v.voiceURI || `${v.name}-${idx}`) === state.selectedVoiceURI);
           if (matched) return matched;
         }
-        const preferredKeywords = ['natural', 'google', 'zira', 'samantha', 'aria', 'english', 'en-'];
-        for (const kw of preferredKeywords) {
+        const prefs = ['natural', 'google', 'zira', 'samantha', 'aria', 'english', 'en-'];
+        for (const kw of prefs) {
           const found = availableVoices.find(v =>
             (v.name && v.name.toLowerCase().includes(kw)) ||
             (v.lang && v.lang.toLowerCase().includes(kw))
@@ -2432,12 +2574,10 @@
         const box = document.getElementById('karaoke-box');
         const words = String(sentence || '').trim().split(/\s+/).filter(Boolean);
         box.innerHTML = '';
-
-        if (words.length === 0) {
+        if (!words.length) {
           box.innerHTML = '<span class="karaoke-word">Ready to read aloud!</span>';
           return;
         }
-
         words.forEach((w, idx) => {
           const span = document.createElement('span');
           span.className = 'karaoke-word';
@@ -2476,7 +2616,7 @@
         } else if (state.readMode === 'paused') {
           badge.classList.add('paused');
           icon.textContent = '⏸️';
-          text.textContent = 'Paused — Tap Play or Pause to Resume';
+          text.textContent = 'Paused — Tap Resume';
         } else {
           icon.textContent = '🎙️';
           text.textContent = 'Ready to Read Aloud';
@@ -2505,41 +2645,34 @@
       }
 
       function stopReadingAloud(resetHighlight = false) {
+        state.speechSessionId += 1;
         clearSpeechTimers();
         state.readMode = 'idle';
         state.readQueue = [];
         state.queueIndex = -1;
         state.currentUtterance = null;
         if (hasSpeechSynthesis) {
-          try {
-            window.speechSynthesis.cancel();
-          } catch (e) {
-            // Ignore cancel errors
-          }
+          try { window.speechSynthesis.cancel(); } catch (e) {}
         }
         if (resetHighlight) {
-          renderKaraokeWords('Tap any equation, button, or type text below to read aloud!', -1);
+          renderKaraokeWords('Tap any equation, topic step, or type text below to read aloud!', -1);
         }
         updateTTSStatusUI();
       }
 
       function pauseOrResumeReading() {
         if (state.readMode === 'speaking') {
+          state.speechSessionId += 1;
           clearSpeechTimers();
           if (hasSpeechSynthesis) {
-            try {
-              window.speechSynthesis.cancel();
-            } catch (e) {
-              // Ignore cancel errors
-            }
+            try { window.speechSynthesis.cancel(); } catch (e) {}
           }
           state.readMode = 'paused';
           updateTTSStatusUI();
         } else if (state.readMode === 'paused') {
           const item = state.readQueue[state.queueIndex];
-          if (item) {
-            playQueueItem(state.queueIndex);
-          } else {
+          if (item) playQueueItem(state.queueIndex, ++state.speechSessionId);
+          else {
             state.readMode = 'idle';
             updateTTSStatusUI();
           }
@@ -2547,30 +2680,29 @@
       }
 
       function nextQueuedItem() {
-        if (state.readQueue.length === 0) return;
+        if (!state.readQueue.length) return;
+        const sid = ++state.speechSessionId;
         clearSpeechTimers();
         if (hasSpeechSynthesis) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
         const nextIdx = state.queueIndex + 1;
-        if (nextIdx < state.readQueue.length) {
-          playQueueItem(nextIdx);
-        } else {
-          stopReadingAloud(false);
-        }
+        if (nextIdx < state.readQueue.length) playQueueItem(nextIdx, sid);
+        else stopReadingAloud(false);
       }
 
-      function startWordStepFallback(sentence, withAudioTick = false) {
+      function startWordStepFallback(sentence, withAudioTick, sessionId) {
         clearInterval(state.wordPulseTimer);
         const words = String(sentence || '').trim().split(/\s+/).filter(Boolean);
-        if (words.length === 0) return;
-
+        if (!words.length) return;
         let idx = 0;
         renderKaraokeWords(sentence, 0);
-
-        const baseMs = Math.max(190, Math.round(420 / state.speechRate));
+        const baseMs = Math.max(185, Math.round(400 / state.speechRate));
         state.wordPulseTimer = setInterval(() => {
-          if (state.readMode !== 'speaking') return;
+          if (sessionId !== state.speechSessionId || state.readMode !== 'speaking') {
+            clearInterval(state.wordPulseTimer);
+            return;
+          }
           idx++;
           if (idx >= words.length) {
             clearInterval(state.wordPulseTimer);
@@ -2578,24 +2710,24 @@
             return;
           }
           renderKaraokeWords(sentence, idx);
-          if (withAudioTick && state.soundEnabled) {
-            playSound('tick');
-          }
+          if (withAudioTick && state.soundEnabled) playSound('tick');
         }, baseMs);
       }
 
       function speakQueue(items) {
-        if (!Array.isArray(items) || items.length === 0) return;
+        if (!Array.isArray(items) || !items.length) return;
+        const sid = ++state.speechSessionId;
         clearSpeechTimers();
         if (hasSpeechSynthesis) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
         state.readQueue = items;
         state.queueIndex = 0;
-        playQueueItem(0);
+        playQueueItem(0, sid);
       }
 
-      function playQueueItem(index) {
+      function playQueueItem(index, sessionId) {
+        if (sessionId !== state.speechSessionId) return;
         if (index < 0 || index >= state.readQueue.length) {
           stopReadingAloud(false);
           return;
@@ -2603,20 +2735,18 @@
         state.queueIndex = index;
         const item = state.readQueue[index];
         const sentence = item.text;
-
-        if (typeof item.onStart === 'function') {
-          item.onStart();
-        }
+        if (typeof item.onStart === 'function') item.onStart();
 
         state.readMode = 'speaking';
         renderKaraokeWords(sentence, 0);
         updateTTSStatusUI();
 
         const advanceToNext = () => {
+          if (sessionId !== state.speechSessionId) return;
           clearSpeechTimers();
           if (state.readMode !== 'speaking') return;
           if (index + 1 < state.readQueue.length) {
-            state.fallbackTimer = setTimeout(() => playQueueItem(index + 1), 260);
+            state.fallbackTimer = setTimeout(() => playQueueItem(index + 1, sessionId), 240);
           } else {
             renderKaraokeWords(sentence, -1);
             stopReadingAloud(false);
@@ -2624,12 +2754,10 @@
         };
 
         const words = sentence.trim().split(/\s+/).filter(Boolean);
-        const estimatedMs = Math.max(950, Math.round((words.length * 430) / state.speechRate) + 350);
+        const estimatedMs = Math.max(950, Math.round((words.length * 410) / state.speechRate) + 350);
 
-        // Fallback / visual karaoke timer if speech synthesis is muted, unavailable, or stalls
-        const useFallbackOnly = !state.soundEnabled || !hasSpeechSynthesis;
-        if (useFallbackOnly) {
-          startWordStepFallback(sentence, state.soundEnabled);
+        if (!state.soundEnabled || !hasSpeechSynthesis) {
+          startWordStepFallback(sentence, state.soundEnabled, sessionId);
           state.fallbackTimer = setTimeout(advanceToNext, estimatedMs);
           return;
         }
@@ -2639,7 +2767,7 @@
           const voice = pickPreferredVoice();
           if (voice) utter.voice = voice;
           utter.rate = state.speechRate;
-          utter.pitch = 1.12;
+          utter.pitch = 1.1;
           state.currentUtterance = utter;
 
           let boundaryFired = false;
@@ -2654,6 +2782,7 @@
           });
 
           utter.onboundary = (event) => {
+            if (sessionId !== state.speechSessionId) return;
             if (event.name === 'word' || typeof event.charIndex === 'number') {
               boundaryFired = true;
               const charIndex = event.charIndex || 0;
@@ -2667,31 +2796,30 @@
           };
 
           utter.onend = () => {
-            advanceToNext();
+            if (sessionId === state.speechSessionId) advanceToNext();
           };
 
           utter.onerror = () => {
-            startWordStepFallback(sentence, false);
+            if (sessionId !== state.speechSessionId) return;
+            startWordStepFallback(sentence, false, sessionId);
             state.fallbackTimer = setTimeout(advanceToNext, estimatedMs);
           };
 
           window.speechSynthesis.speak(utter);
 
-          // Start gentle backup word stepper in case a mobile browser doesn't emit boundary events
           setTimeout(() => {
-            if (!boundaryFired && state.readMode === 'speaking') {
-              startWordStepFallback(sentence, false);
+            if (sessionId === state.speechSessionId && !boundaryFired && state.readMode === 'speaking') {
+              startWordStepFallback(sentence, false, sessionId);
             }
           }, 120);
 
-          // Safety guard timer in case speechSynthesis hangs silently in a browser
           state.fallbackTimer = setTimeout(() => {
-            if (state.readMode === 'speaking') {
+            if (sessionId === state.speechSessionId && state.readMode === 'speaking') {
               advanceToNext();
             }
           }, estimatedMs + 6500);
         } catch (err) {
-          startWordStepFallback(sentence, false);
+          startWordStepFallback(sentence, false, sessionId);
           state.fallbackTimer = setTimeout(advanceToNext, estimatedMs);
         }
       }
@@ -2700,9 +2828,6 @@
         speakQueue([{ text, onStart }]);
       }
 
-      // ======================================================================
-      // 5. HEADER, ROSTER BAR & TABLE SELECTOR (1 TO 15)
-      // ======================================================================
       function updateHeaderProfileUI() {
         const s = getCurrentStudent();
         document.getElementById('header-avatar').textContent = s.avatar || '🦁';
@@ -2714,9 +2839,7 @@
       function renderRosterChipsBar() {
         const container = document.getElementById('roster-chips-row');
         container.innerHTML = '';
-
-        const list = [state.guestProfile, ...state.students];
-        list.forEach(st => {
+        [state.guestProfile, ...state.students].forEach(st => {
           const isActive = st.id === state.currentStudentId;
           const chip = document.createElement('button');
           chip.type = 'button';
@@ -2749,9 +2872,13 @@
         grid.innerHTML = '';
         const student = getCurrentStudent();
         const masteredSet = new Set(student.masteredTables || []);
+        if (state.selectedTable > state.maxTableSpan) state.selectedTable = 1;
 
-        for (let num = 1; num <= 15; num++) {
-          const theme = BUTTON_THEMES[num - 1];
+        document.getElementById('btn-toggle-table-span').textContent =
+          state.maxTableSpan === 20 ? 'Showing 1–20 (Tap for 1–15)' : 'Showing 1–15 (Tap for 1–20)';
+
+        for (let num = 1; num <= state.maxTableSpan; num++) {
+          const theme = BUTTON_THEMES[(num - 1) % BUTTON_THEMES.length];
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'btn-3d table-num-btn' + (state.selectedTable === num ? ' selected' : '');
@@ -2764,7 +2891,6 @@
             const starTag = document.createElement('span');
             starTag.className = 'mastered-badge-mini';
             starTag.textContent = '⭐';
-            starTag.title = `Table of ${num} Mastered!`;
             btn.appendChild(starTag);
           }
 
@@ -2779,6 +2905,8 @@
               renderLearnView();
               readSingleText(`Table of ${num}. ${num} times 1 equals ${num}.`);
             } else if (state.activeTab === 'quiz') {
+              state.quizMode = 'single';
+              syncQuizModeButtons();
               document.getElementById('quiz-scope-table').textContent = num;
               document.getElementById('label-selected-table').textContent = `Table of ${num}`;
               startNewQuizRound();
@@ -2789,9 +2917,6 @@
         }
       }
 
-      // ======================================================================
-      // 6. LEARN & EXPLORE VIEW + VISUAL ARRAY
-      // ======================================================================
       function highlightEquationRow(multiplier) {
         document.querySelectorAll('#equations-list .eq-row').forEach(row => {
           row.classList.toggle('active', Number(row.dataset.multiplier) === multiplier);
@@ -2807,7 +2932,7 @@
 
       function renderLearnView() {
         const t = state.selectedTable;
-        const theme = BUTTON_THEMES[t - 1];
+        const theme = BUTTON_THEMES[(t - 1) % BUTTON_THEMES.length];
 
         document.getElementById('label-selected-table').textContent = `Table of ${t}`;
         const badge = document.getElementById('learn-badge-num');
@@ -2832,9 +2957,7 @@
               <span class="eq-eq">=</span>
               <span class="eq-ans">${product}</span>
             </div>
-            <button type="button" class="eq-speak-btn" aria-label="Read ${t} times ${m} equals ${product} aloud">
-              🔊 Read
-            </button>
+            <button type="button" class="eq-speak-btn" aria-label="Read ${t} times ${m} equals ${product} aloud">🔊 Read</button>
           `;
 
           const triggerRowRead = () => {
@@ -2871,6 +2994,7 @@
 
         container.innerHTML = '';
         let stagger = 0;
+        const maxVisualCols = Math.min(tableNum, 15);
 
         for (let g = 1; g <= multiplier; g++) {
           const row = document.createElement('div');
@@ -2881,13 +3005,21 @@
           badge.textContent = `Group ${g}`;
           row.appendChild(badge);
 
-          for (let i = 1; i <= tableNum; i++) {
+          for (let i = 1; i <= maxVisualCols; i++) {
             const item = document.createElement('span');
             item.className = 'array-item';
             item.textContent = emoji;
-            item.style.animationDelay = `${Math.min(stagger * 0.014, 0.36)}s`;
+            item.style.animationDelay = `${Math.min(stagger * 0.012, 0.32)}s`;
             row.appendChild(item);
             stagger++;
+          }
+          if (tableNum > 15) {
+            const more = document.createElement('span');
+            more.style.fontWeight = '900';
+            more.style.fontSize = '0.82rem';
+            more.style.color = '#64748b';
+            more.textContent = `+${tableNum - 15} more`;
+            row.appendChild(more);
           }
 
           const sub = document.createElement('span');
@@ -2904,10 +3036,8 @@
           stopReadingAloud(false);
           return;
         }
-
         const t = state.selectedTable;
         const items = [];
-
         for (let m = 1; m <= state.maxMultiplier; m++) {
           const product = t * m;
           items.push({
@@ -2921,13 +3051,356 @@
             }
           });
         }
-
         speakQueue(items);
       }
 
-      // ======================================================================
-      // 7. STAR QUIZ CHALLENGE MODE
-      // ======================================================================
+      function computePatternSequence() {
+        const start = Number(state.patternStart) || 1;
+        const step = Number(state.patternStep) || 2;
+        const terms = Math.min(10, Math.max(4, Number(state.patternTerms) || 6));
+        const seq = [];
+        for (let n = 0; n < terms; n++) {
+          if (state.patternType === 'arithmetic') seq.push(start + n * step);
+          else if (state.patternType === 'geometric') seq.push(Math.round(start * Math.pow(step, n)));
+          else if (state.patternType === 'square') seq.push((n + 1) * (n + 1));
+          else seq.push(((n + 1) * (n + 2)) / 2);
+        }
+        return seq;
+      }
+
+      function renderTopicsLab() {
+        const panel = document.getElementById('topic-interactive-panel');
+        const stepsBox = document.getElementById('topic-steps-container');
+        stepsBox.innerHTML = '';
+        let spokenLines = [];
+
+        if (state.activeTopic === 'patterns') {
+          const seq = computePatternSequence();
+          const missingIdx = seq.length - 1;
+          const ruleDesc = state.patternType === 'arithmetic'
+            ? `Arithmetic Progression: start at ${state.patternStart}, add ${state.patternStep} each term (nth term = a + (n-1)d).`
+            : state.patternType === 'geometric'
+            ? `Geometric Progression: start at ${state.patternStart}, multiply by ${state.patternStep} each term (nth term = a × r^(n-1)).`
+            : state.patternType === 'square'
+            ? `Square Number Pattern: n² for n = 1, 2, 3... (1, 4, 9, 16, 25...).`
+            : `Triangular Number Pattern: n(n+1)/2 for n = 1, 2, 3... (1, 3, 6, 10, 15...).`;
+
+          panel.innerHTML = `
+            <h3 style="font-size:1.3rem; color:#0f766e;">1️⃣ Patterns &amp; Sequences (Grades 1–8)</h3>
+            <div class="lab-controls-grid">
+              <div class="lab-field">
+                <label>Pattern Type</label>
+                <select id="pat-type">
+                  <option value="arithmetic" ${state.patternType === 'arithmetic' ? 'selected' : ''}>Arithmetic (+d)</option>
+                  <option value="geometric" ${state.patternType === 'geometric' ? 'selected' : ''}>Geometric (×r)</option>
+                  <option value="square" ${state.patternType === 'square' ? 'selected' : ''}>Square Numbers (n²)</option>
+                  <option value="triangular" ${state.patternType === 'triangular' ? 'selected' : ''}>Triangular n(n+1)/2</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label>Start Value (a)</label>
+                <input id="pat-start" type="number" value="${state.patternStart}" />
+              </div>
+              <div class="lab-field">
+                <label>Step / Ratio (d or r)</label>
+                <input id="pat-step" type="number" value="${state.patternStep}" />
+              </div>
+              <div class="lab-field">
+                <label>Number of Terms</label>
+                <input id="pat-terms" type="number" min="4" max="10" value="${state.patternTerms}" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btn-pat-reveal" class="btn-3d" style="background:#f59e0b; color:#ffffff; padding:8px 14px; font-size:0.9rem; box-shadow:0 3px 0 #b45309;">
+                ${state.patternRevealMissing ? '🙈 Hide Last Term (?)' : '👀 Reveal Last Term'}
+              </button>
+            </div>
+            <div class="sequence-strip">
+              ${seq.map((val, i) => {
+                const isLast = i === missingIdx && !state.patternRevealMissing;
+                return `<div class="seq-tile ${isLast ? 'mystery' : ''}" data-idx="${i}">${isLast ? '?' : val}</div>`;
+              }).join('')}
+            </div>
+          `;
+
+          spokenLines = [
+            `Pattern sequence: ${seq.map((v, i) => (i === missingIdx && !state.patternRevealMissing ? 'missing term' : v)).join(', ')}.`,
+            ruleDesc,
+            `The ${seq.length}th term is ${seq[missingIdx]}.`
+          ];
+
+          document.getElementById('pat-type').addEventListener('change', (e) => { state.patternType = e.target.value; renderTopicsLab(); });
+          document.getElementById('pat-start').addEventListener('input', (e) => { state.patternStart = Number(e.target.value) || 0; renderTopicsLab(); });
+          document.getElementById('pat-step').addEventListener('input', (e) => { state.patternStep = Number(e.target.value) || 1; renderTopicsLab(); });
+          document.getElementById('pat-terms').addEventListener('input', (e) => { state.patternTerms = Number(e.target.value) || 6; renderTopicsLab(); });
+          document.getElementById('btn-pat-reveal').addEventListener('click', () => {
+            state.patternRevealMissing = !state.patternRevealMissing;
+            renderTopicsLab();
+            readSingleText(`The missing term is ${seq[missingIdx]}.`);
+          });
+        } else if (state.activeTopic === 'ratios') {
+          const a = Math.max(1, Number(state.ratioA) || 1);
+          const b = Math.max(1, Number(state.ratioB) || 1);
+          const k = Math.max(1, Number(state.ratioScale) || 1);
+          const totalQty = Math.max(1, Number(state.ratioTotalQty) || 1);
+          const g = gcd(a, b);
+          const simpA = a / g;
+          const simpB = b / g;
+          const partA = (totalQty * simpA) / (simpA + simpB);
+          const partB = (totalQty * simpB) / (simpA + simpB);
+          const pctA = Math.round((simpA / (simpA + simpB)) * 100);
+          const pctB = 100 - pctA;
+
+          panel.innerHTML = `
+            <h3 style="font-size:1.3rem; color:#0f766e;">2️⃣ Ratios, Equivalent Ratios &amp; Proportions (Grades 5–8)</h3>
+            <div class="lab-controls-grid">
+              <div class="lab-field">
+                <label>First Quantity (A)</label>
+                <input id="rat-a" type="number" min="1" value="${a}" />
+              </div>
+              <div class="lab-field">
+                <label>Second Quantity (B)</label>
+                <input id="rat-b" type="number" min="1" value="${b}" />
+              </div>
+              <div class="lab-field">
+                <label>Scale Multiplier (×k)</label>
+                <input id="rat-k" type="number" min="1" max="20" value="${k}" />
+              </div>
+              <div class="lab-field">
+                <label>Split Total Into Ratio</label>
+                <input id="rat-total" type="number" min="1" value="${totalQty}" />
+              </div>
+            </div>
+            <div class="ratio-bar-track">
+              <div class="ratio-seg-a" style="width:${pctA}%;">A: ${pctA}%</div>
+              <div class="ratio-seg-b" style="width:${pctB}%;">B: ${pctB}%</div>
+            </div>
+            <p style="font-weight:800; color:#1e293b;">
+              Simplest Form: <strong>${simpA} : ${simpB}</strong> • Equivalent (×${k}): <strong>${simpA * k} : ${simpB * k}</strong>
+            </p>
+          `;
+
+          spokenLines = [
+            `Given ratio ${a} to ${b}, divided by their greatest common factor ${g}, simplifies to ${simpA} is to ${simpB}.`,
+            `Multiplying by ${k} gives equivalent ratio ${simpA * k} is to ${simpB * k}.`,
+            `Splitting ${totalQty} in ratio ${simpA} is to ${simpB} gives ${Number(partA.toFixed(2))} and ${Number(partB.toFixed(2))}.`
+          ];
+
+          document.getElementById('rat-a').addEventListener('input', (e) => { state.ratioA = Number(e.target.value) || 1; renderTopicsLab(); });
+          document.getElementById('rat-b').addEventListener('input', (e) => { state.ratioB = Number(e.target.value) || 1; renderTopicsLab(); });
+          document.getElementById('rat-k').addEventListener('input', (e) => { state.ratioScale = Number(e.target.value) || 1; renderTopicsLab(); });
+          document.getElementById('rat-total').addEventListener('input', (e) => { state.ratioTotalQty = Number(e.target.value) || 1; renderTopicsLab(); });
+        } else if (state.activeTopic === 'fractions') {
+          const num = Number(state.fracNum) || 1;
+          const den = Math.max(1, Number(state.fracDen) || 4);
+          const ofVal = Number(state.pctOfValue) || 100;
+          const decimalVal = Number((num / den).toFixed(4));
+          const pctVal = Number(((num / den) * 100).toFixed(2));
+          const computedVal = Number(((num / den) * ofVal).toFixed(2));
+
+          panel.innerHTML = `
+            <h3 style="font-size:1.3rem; color:#0f766e;">3️⃣ Fractions, Decimals &amp; Percentages (Grades 3–8)</h3>
+            <div class="lab-controls-grid">
+              <div class="lab-field">
+                <label>Numerator</label>
+                <input id="frc-n" type="number" value="${num}" />
+              </div>
+              <div class="lab-field">
+                <label>Denominator (≠ 0)</label>
+                <input id="frc-d" type="number" min="1" value="${den}" />
+              </div>
+              <div class="lab-field">
+                <label>Find Fraction/Percent Of</label>
+                <input id="frc-of" type="number" value="${ofVal}" />
+              </div>
+            </div>
+            <div style="background:#eff6ff; padding:14px; border-radius:16px; font-weight:900; color:#1e3a8a;">
+              ${num}/${den} = ${decimalVal} (Decimal) = ${pctVal}% • ${pctVal}% of ${ofVal} = ${computedVal}
+            </div>
+          `;
+
+          spokenLines = [
+            `Fraction ${num} over ${den} equals decimal ${decimalVal} and ${pctVal} percent.`,
+            `${pctVal} percent of ${ofVal} equals ${computedVal}.`
+          ];
+
+          document.getElementById('frc-n').addEventListener('input', (e) => { state.fracNum = Number(e.target.value) || 0; renderTopicsLab(); });
+          document.getElementById('frc-d').addEventListener('input', (e) => { state.fracDen = Math.max(1, Number(e.target.value) || 1); renderTopicsLab(); });
+          document.getElementById('frc-of').addEventListener('input', (e) => { state.pctOfValue = Number(e.target.value) || 0; renderTopicsLab(); });
+        } else if (state.activeTopic === 'exponents') {
+          const base = Number(state.baseNum) || 2;
+          const exp = Math.min(8, Math.max(0, Number(state.expPower) || 2));
+          const powerRes = Math.pow(base, exp);
+          const aInt = Number(state.intA) || 0;
+          const bInt = Number(state.intB) || 0;
+
+          panel.innerHTML = `
+            <h3 style="font-size:1.3rem; color:#0f766e;">4️⃣ Integers, Exponents &amp; Powers (Grades 6–8)</h3>
+            <div class="lab-controls-grid">
+              <div class="lab-field">
+                <label>Base (a)</label>
+                <input id="exp-base" type="number" value="${base}" />
+              </div>
+              <div class="lab-field">
+                <label>Exponent (n, 0–8)</label>
+                <input id="exp-pow" type="number" min="0" max="8" value="${exp}" />
+              </div>
+              <div class="lab-field">
+                <label>Integer 1</label>
+                <input id="int-a" type="number" value="${aInt}" />
+              </div>
+              <div class="lab-field">
+                <label>Integer 2</label>
+                <input id="int-b" type="number" value="${bInt}" />
+              </div>
+            </div>
+            <div style="background:#fefce8; border:2px solid #facc15; padding:14px; border-radius:16px; font-weight:900; color:#854d0e;">
+              ${base}^${exp} = ${powerRes} • Integers: (${aInt}) + (${bInt}) = ${aInt + bInt}, (${aInt}) × (${bInt}) = ${aInt * bInt}
+            </div>
+          `;
+
+          spokenLines = [
+            `${base} raised to the power ${exp} equals ${powerRes}.`,
+            `Integer sum: ${aInt} plus ${bInt} equals ${aInt + bInt}.`,
+            `Integer product: ${aInt} times ${bInt} equals ${aInt * bInt}.`
+          ];
+
+          document.getElementById('exp-base').addEventListener('input', (e) => { state.baseNum = Number(e.target.value) || 0; renderTopicsLab(); });
+          document.getElementById('exp-pow').addEventListener('input', (e) => { state.expPower = Math.min(8, Math.max(0, Number(e.target.value) || 0)); renderTopicsLab(); });
+          document.getElementById('int-a').addEventListener('input', (e) => { state.intA = Number(e.target.value) || 0; renderTopicsLab(); });
+          document.getElementById('int-b').addEventListener('input', (e) => { state.intB = Number(e.target.value) || 0; renderTopicsLab(); });
+        } else if (state.activeTopic === 'algebra') {
+          const a = Number(state.algA) || 1;
+          const b = Number(state.algB) || 0;
+          const c = Number(state.algC) || 0;
+          const xVal = a !== 0 ? Number(((c - b) / a).toFixed(2)) : 0;
+
+          panel.innerHTML = `
+            <h3 style="font-size:1.3rem; color:#0f766e;">5️⃣ Algebra &amp; Linear Equations (Grades 6–8)</h3>
+            <p style="font-size:0.9rem; font-weight:800; color:#475569;">Solve <strong>ax + b = c</strong> for <strong>x</strong>:</p>
+            <div class="lab-controls-grid">
+              <div class="lab-field">
+                <label>Coefficient (a ≠ 0)</label>
+                <input id="alg-a" type="number" value="${a}" />
+              </div>
+              <div class="lab-field">
+                <label>Constant (b)</label>
+                <input id="alg-b" type="number" value="${b}" />
+              </div>
+              <div class="lab-field">
+                <label>Right Side (c)</label>
+                <input id="alg-c" type="number" value="${c}" />
+              </div>
+            </div>
+            <div style="background:#f5f3ff; border:2px solid #c4b5fd; padding:14px; border-radius:16px; font-weight:900; color:#5b21b6;">
+              Equation: ${a}x + (${b}) = ${c}  ⇒  x = ${xVal}
+            </div>
+          `;
+
+          spokenLines = [
+            `Equation: ${a} x plus ${b} equals ${c}.`,
+            `Subtract ${b} from both sides to get ${a} x equals ${c - b}.`,
+            `Divide by ${a} to find x equals ${xVal}.`
+          ];
+
+          document.getElementById('alg-a').addEventListener('input', (e) => { state.algA = Number(e.target.value) || 1; renderTopicsLab(); });
+          document.getElementById('alg-b').addEventListener('input', (e) => { state.algB = Number(e.target.value) || 0; renderTopicsLab(); });
+          document.getElementById('alg-c').addEventListener('input', (e) => { state.algC = Number(e.target.value) || 0; renderTopicsLab(); });
+        } else {
+          const d1 = Math.max(1, Number(state.dim1) || 5);
+          const d2 = Math.max(1, Number(state.dim2) || 8);
+          let summaryText = '';
+
+          if (state.shapeType === 'rectangle') {
+            const area = d1 * d2;
+            const perim = 2 * (d1 + d2);
+            summaryText = `Rectangle (${d1} × ${d2}): Area = ${area} sq units, Perimeter = ${perim} units.`;
+            spokenLines = [
+              `Rectangle with length ${d1} and breadth ${d2}.`,
+              `Area equals ${d1} times ${d2}, which is ${area} square units.`,
+              `Perimeter equals 2 times length plus breadth, which is ${perim} units.`
+            ];
+          } else if (state.shapeType === 'circle') {
+            const area = Number((Math.PI * d1 * d1).toFixed(2));
+            const circ = Number((2 * Math.PI * d1).toFixed(2));
+            summaryText = `Circle (radius r = ${d1}): Area (πr²) ≈ ${area}, Circumference (2πr) ≈ ${circ}.`;
+            spokenLines = [
+              `Circle with radius ${d1}.`,
+              `Area pi r squared is approximately ${area}.`,
+              `Circumference 2 pi r is approximately ${circ}.`
+            ];
+          } else if (state.shapeType === 'cuboid') {
+            const vol = d1 * d2 * 4;
+            const tsa = 2 * (d1 * d2 + d2 * 4 + d1 * 4);
+            summaryText = `Cuboid (${d1} × ${d2} × 4): Volume = ${vol} cubic units, Surface Area = ${tsa} sq units.`;
+            spokenLines = [
+              `Cuboid with length ${d1}, breadth ${d2}, and height 4.`,
+              `Volume is ${vol} cubic units and total surface area is ${tsa} square units.`
+            ];
+          } else {
+            const vol = Number((Math.PI * d1 * d1 * d2).toFixed(2));
+            const csa = Number((2 * Math.PI * d1 * d2).toFixed(2));
+            summaryText = `Cylinder (r = ${d1}, h = ${d2}): Volume (πr²h) ≈ ${vol}, Curved Surface Area (2πrh) ≈ ${csa}.`;
+            spokenLines = [
+              `Cylinder with radius ${d1} and height ${d2}.`,
+              `Volume pi r squared h is approximately ${vol}.`,
+              `Curved surface area 2 pi r h is approximately ${csa}.`
+            ];
+          }
+
+          panel.innerHTML = `
+            <h3 style="font-size:1.3rem; color:#0f766e;">6️⃣ Perimeter, Area, Surface Area &amp; Volume (Grades 3–8)</h3>
+            <div class="lab-controls-grid">
+              <div class="lab-field">
+                <label>Shape</label>
+                <select id="men-shape">
+                  <option value="rectangle" ${state.shapeType === 'rectangle' ? 'selected' : ''}>Rectangle (2D)</option>
+                  <option value="circle" ${state.shapeType === 'circle' ? 'selected' : ''}>Circle (2D)</option>
+                  <option value="cuboid" ${state.shapeType === 'cuboid' ? 'selected' : ''}>Cuboid (3D)</option>
+                  <option value="cylinder" ${state.shapeType === 'cylinder' ? 'selected' : ''}>Cylinder (3D)</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label>Dimension 1 (Length / Radius)</label>
+                <input id="men-d1" type="number" min="1" value="${d1}" />
+              </div>
+              <div class="lab-field">
+                <label>Dimension 2 (Breadth / Height)</label>
+                <input id="men-d2" type="number" min="1" value="${d2}" />
+              </div>
+            </div>
+            <div style="background:#ecfdf5; border:2px solid #6ee7b7; padding:14px; border-radius:16px; font-weight:900; color:#065f46;">
+              ${summaryText}
+            </div>
+          `;
+
+          document.getElementById('men-shape').addEventListener('change', (e) => { state.shapeType = e.target.value; renderTopicsLab(); });
+          document.getElementById('men-d1').addEventListener('input', (e) => { state.dim1 = Math.max(1, Number(e.target.value) || 1); renderTopicsLab(); });
+          document.getElementById('men-d2').addEventListener('input', (e) => { state.dim2 = Math.max(1, Number(e.target.value) || 1); renderTopicsLab(); });
+        }
+
+        spokenLines.forEach((line, idx) => {
+          const div = document.createElement('div');
+          div.className = 'step-line';
+          div.textContent = `Step ${idx + 1}: ${line}`;
+          div.style.cursor = 'pointer';
+          div.title = 'Tap to read this step aloud';
+          div.addEventListener('click', () => {
+            playSound('pop');
+            readSingleText(line);
+          });
+          stepsBox.appendChild(div);
+        });
+
+        state.lastTopicSpokenText = spokenLines.join(' ');
+      }
+
+      function syncQuizModeButtons() {
+        document.getElementById('btn-scope-single').classList.toggle('active', state.quizMode === 'single');
+        document.getElementById('btn-scope-mix').classList.toggle('active', state.quizMode === 'mix');
+        document.getElementById('btn-scope-topics').classList.toggle('active', state.quizMode === 'topics');
+      }
+
       function startNewQuizRound() {
         state.quizQuestionIndex = 1;
         state.quizStreak = 0;
@@ -2938,60 +3411,134 @@
         generateQuizQuestion();
       }
 
+      function buildTopicQuizQuestion() {
+        const kind = ['pattern', 'ratio', 'percent', 'exponent', 'algebra', 'area'][Math.floor(Math.random() * 6)];
+        if (kind === 'pattern') {
+          const start = Math.floor(Math.random() * 6) + 2;
+          const step = Math.floor(Math.random() * 5) + 2;
+          const t1 = start, t2 = start + step, t3 = start + 2 * step, ans = start + 3 * step;
+          return {
+            a: step, b: 4, answer: ans, displayAnswer: String(ans),
+            promptHtml: `<span>${t1}, ${t2}, ${t3},</span><span id="quiz-blank" class="q-blank">?</span>`,
+            spokenText: `What comes next in the pattern ${t1}, ${t2}, ${t3}?`,
+            hintText: `Add ${step} to each term: ${t3} + ${step}.`
+          };
+        }
+        if (kind === 'ratio') {
+          const a = Math.floor(Math.random() * 4) + 2;
+          const b = Math.floor(Math.random() * 4) + 3;
+          const k = Math.floor(Math.random() * 3) + 2;
+          const ans = b * k;
+          return {
+            a, b, answer: ans, displayAnswer: String(ans),
+            promptHtml: `<span>${a}:${b} = ${a * k}:</span><span id="quiz-blank" class="q-blank">?</span>`,
+            spokenText: `In the ratio ${a} to ${b}, if the first number becomes ${a * k}, what is the second number?`,
+            hintText: `Multiply ${b} by ${k}.`
+          };
+        }
+        if (kind === 'percent') {
+          const pctChoices = [10, 20, 25, 50];
+          const pct = pctChoices[Math.floor(Math.random() * pctChoices.length)];
+          const base = (Math.floor(Math.random() * 6) + 2) * 20;
+          const ans = (pct * base) / 100;
+          return {
+            a: pct, b: base, answer: ans, displayAnswer: String(ans),
+            promptHtml: `<span>${pct}% of ${base} =</span><span id="quiz-blank" class="q-blank">?</span>`,
+            spokenText: `What is ${pct} percent of ${base}?`,
+            hintText: `${pct}% is ${pct} out of 100 multiplied by ${base}.`
+          };
+        }
+        if (kind === 'exponent') {
+          const base = Math.floor(Math.random() * 5) + 2;
+          const exp = Math.floor(Math.random() * 3) + 2;
+          const ans = Math.pow(base, exp);
+          return {
+            a: base, b: exp, answer: ans, displayAnswer: String(ans),
+            promptHtml: `<span>${base}<sup>${exp}</sup> =</span><span id="quiz-blank" class="q-blank">?</span>`,
+            spokenText: `What is ${base} to the power ${exp}?`,
+            hintText: `Multiply ${base} by itself ${exp} times.`
+          };
+        }
+        if (kind === 'algebra') {
+          const a = Math.floor(Math.random() * 4) + 2;
+          const x = Math.floor(Math.random() * 7) + 2;
+          const b = Math.floor(Math.random() * 6) + 1;
+          const c = a * x + b;
+          return {
+            a, b, answer: x, displayAnswer: String(x),
+            promptHtml: `<span>${a}x + ${b} = ${c}; x =</span><span id="quiz-blank" class="q-blank">?</span>`,
+            spokenText: `If ${a} x plus ${b} equals ${c}, what is x?`,
+            hintText: `Subtract ${b} from ${c}, then divide by ${a}.`
+          };
+        }
+        const l = Math.floor(Math.random() * 8) + 3;
+        const w = Math.floor(Math.random() * 7) + 2;
+        const ans = l * w;
+        return {
+          a: l, b: w, answer: ans, displayAnswer: String(ans),
+          promptHtml: `<span>Area (${l} × ${w}) =</span><span id="quiz-blank" class="q-blank">?</span>`,
+          spokenText: `What is the area of a rectangle ${l} by ${w}?`,
+          hintText: `Multiply length ${l} by width ${w}.`
+        };
+      }
+
       function generateQuizQuestion() {
         state.questionLocked = false;
-        const a = state.quizMixAll
-          ? Math.floor(Math.random() * 15) + 1
-          : state.selectedTable;
-        const b = Math.floor(Math.random() * 10) + 1;
-        const answer = a * b;
-        state.currentQ = { a, b, answer };
-
         document.getElementById('quiz-scope-table').textContent = state.selectedTable;
         document.getElementById('quiz-q-num').textContent = state.quizQuestionIndex;
         document.getElementById('quiz-streak').textContent = state.quizStreak;
         document.getElementById('quiz-total-stars').textContent = getCurrentStudent().stars || 0;
 
-        document.getElementById('quiz-prompt').innerHTML = `
-          <span>${a}</span>
-          <span style="color:#ec4899;">×</span>
-          <span>${b}</span>
-          <span style="color:#64748b;">=</span>
-          <span id="quiz-blank" class="q-blank">?</span>
-        `;
+        let qObj;
+        if (state.quizMode === 'topics') {
+          qObj = buildTopicQuizQuestion();
+        } else {
+          const a = state.quizMode === 'mix'
+            ? Math.floor(Math.random() * state.maxTableSpan) + 1
+            : state.selectedTable;
+          const b = Math.floor(Math.random() * 10) + 1;
+          const ans = a * b;
+          qObj = {
+            a, b, answer: ans, displayAnswer: String(ans),
+            promptHtml: `<span>${a}</span><span style="color:#ec4899;">×</span><span>${b}</span><span style="color:#64748b;">=</span><span id="quiz-blank" class="q-blank">?</span>`,
+            spokenText: `What is ${a} times ${b}?`,
+            hintText: `Count ${b} ${b === 1 ? 'group' : 'groups'} of ${a} ${EMOJI_NAMES[state.selectedEmoji]}.`
+          };
+        }
+
+        state.currentQ = qObj;
+        document.getElementById('quiz-prompt').innerHTML = qObj.promptHtml;
 
         const hintDrawer = document.getElementById('quiz-hint-drawer');
         hintDrawer.classList.remove('visible');
-        document.getElementById('quiz-hint-text').textContent =
-          `Count ${b} ${b === 1 ? 'group' : 'groups'} of ${a} ${EMOJI_NAMES[state.selectedEmoji]}:`;
-        renderVisualArray(a, b, document.getElementById('quiz-hint-stage'), false);
+        document.getElementById('quiz-hint-text').textContent = qObj.hintText;
+        renderVisualArray(
+          Math.min(Math.max(1, Math.abs(qObj.a)), 12),
+          Math.min(Math.max(1, Math.abs(qObj.b)), 10),
+          document.getElementById('quiz-hint-stage'),
+          false
+        );
 
         const feedback = document.getElementById('quiz-feedback');
         feedback.textContent = 'Tap the right answer bubble! (+10 ⭐)';
         feedback.style.color = '#334155';
 
+        const answer = qObj.answer;
         const choices = new Set([answer]);
-        const candidatePool = new Set([
-          answer + a, answer - a,
-          answer + b, answer - b,
-          answer + 1, answer - 1,
-          answer + 2, answer - 2,
-          answer + 10, answer - 10,
-          a * (b + 1), a * Math.max(1, b - 1),
-          (a + 1) * b, Math.max(1, (a - 1)) * b
-        ]);
-        const candidates = Array.from(candidatePool)
-          .filter(v => v > 0 && v !== answer)
-          .sort(() => Math.random() - 0.5);
+        const pool = [
+          answer + 1, answer - 1, answer + 2, answer - 2,
+          answer + 3, answer - 3, answer + 5, answer - 5,
+          answer + 10, answer * 2, Math.max(1, answer + (qObj.a || 2))
+        ].filter(v => Number.isFinite(v) && v !== answer);
 
-        for (const cand of candidates) {
+        for (const c of pool.sort(() => Math.random() - 0.5)) {
           if (choices.size >= 4) break;
-          choices.add(cand);
+          choices.add(c);
         }
-        let fallback = 1;
+        let pad = 1;
         while (choices.size < 4) {
-          const cand = answer + fallback++;
-          if (cand > 0 && cand !== answer) choices.add(cand);
+          const cand = answer + pad++;
+          if (cand !== answer) choices.add(cand);
         }
 
         const shuffled = Array.from(choices).sort(() => Math.random() - 0.5);
@@ -3019,7 +3566,7 @@
 
         const autoReadChk = document.getElementById('chk-auto-read-q');
         if (autoReadChk && autoReadChk.checked && state.activeTab === 'quiz') {
-          readSingleText(`What is ${a} times ${b}?`);
+          readSingleText(qObj.spokenText);
         }
       }
 
@@ -3044,13 +3591,15 @@
           student.totalAnswered = (student.totalAnswered || 0) + 1;
           student.correctAnswered = (student.correctAnswered || 0) + 1;
 
-          state.tableCorrectTracker[a] = (state.tableCorrectTracker[a] || 0) + 1;
-          if (state.tableCorrectTracker[a] >= 3) {
-            const mSet = new Set(student.masteredTables || []);
-            if (!mSet.has(a)) {
-              mSet.add(a);
-              student.masteredTables = Array.from(mSet).sort((x, y) => x - y);
-              showToast(`🌟 Mastered Table of ${a}!`);
+          if (state.quizMode !== 'topics') {
+            state.tableCorrectTracker[a] = (state.tableCorrectTracker[a] || 0) + 1;
+            if (state.tableCorrectTracker[a] >= 3) {
+              const mSet = new Set(student.masteredTables || []);
+              if (!mSet.has(a)) {
+                mSet.add(a);
+                student.masteredTables = Array.from(mSet).sort((x, y) => x - y);
+                showToast(`🌟 Mastered Table of ${a}!`);
+              }
             }
           }
 
@@ -3063,25 +3612,26 @@
           document.getElementById('quiz-total-stars').textContent = student.stars;
 
           const blank = document.getElementById('quiz-blank');
-          blank.textContent = answer;
-          blank.classList.add('solved');
+          if (blank) {
+            blank.textContent = answer;
+            blank.classList.add('solved');
+          }
 
           feedback.textContent = streakBonus > 0
             ? `🔥 Streak Bonus! +${earned} ⭐ Stars!`
             : `🎉 Awesome! +10 ⭐ Stars!`;
           feedback.style.color = '#15803d';
 
-          readSingleText(`Correct! ${a} times ${b} equals ${answer}.`);
+          readSingleText(`Correct! The answer is ${answer}.`);
 
           setTimeout(() => {
             if (state.activeTab !== 'quiz') return;
-            if (state.quizQuestionIndex >= 10) {
-              finishQuizRound();
-            } else {
+            if (state.quizQuestionIndex >= 10) finishQuizRound();
+            else {
               state.quizQuestionIndex += 1;
               generateQuizQuestion();
             }
-          }, 1550);
+          }, 1500);
         } else {
           playSound('wrong');
           state.quizStreak = 0;
@@ -3113,19 +3663,16 @@
         readSingleText(`Round complete! ${summaryMsg}`);
       }
 
-      // ======================================================================
-      // 8. LEADERBOARD, RANKINGS & VOICE ANNOUNCER
-      // ======================================================================
       function getRankedStudents() {
         const all = [...state.students];
-        if (state.currentStudentId === 'guest-local') {
-          all.push(state.guestProfile);
-        }
+        if (state.currentStudentId === 'guest-local') all.push(state.guestProfile);
 
         const filter = state.leaderboardGradeFilter;
         const filtered = all.filter(s => {
           if (filter === 'ALL') return true;
-          if (filter === 'Pre-Primary') return ['Nursery', 'LKG', 'UKG'].includes(s.grade);
+          if (filter === 'Pre-Primary') return PRE_PRIMARY_GRADES.includes(s.grade);
+          if (filter === 'Primary (1–5)') return PRIMARY_GRADES.includes(s.grade);
+          if (filter === 'Middle (6–8)') return MIDDLE_GRADES.includes(s.grade);
           return s.grade === filter;
         });
 
@@ -3150,12 +3697,12 @@
         podiumEl.innerHTML = '';
         tbody.innerHTML = '';
 
-        if (ranked.length === 0) {
+        if (!ranked.length) {
           podiumEl.innerHTML = `
             <div class="card" style="grid-column: 1 / -1; text-align:center; padding:28px;">
               <div style="font-size:2.8rem;">🌟</div>
-              <h3>No students match this filter yet</h3>
-              <p style="color:#64748b; font-weight:700; margin-top:4px;">Register a new student or choose All Grades.</p>
+              <h3>No students in this class band yet</h3>
+              <p style="color:#64748b; font-weight:700; margin-top:4px;">Register a student or choose All Classes.</p>
             </div>
           `;
           return;
@@ -3188,8 +3735,8 @@
           const tr = document.createElement('tr');
           tr.className = 'lb-row' + (isMe ? ' is-me' : '');
           const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
-
           const canRemove = !st.isGuest;
+
           tr.innerHTML = `
             <td><span class="rank-circle ${rankClass}">${rank}</span></td>
             <td>
@@ -3210,7 +3757,7 @@
               </span>
             </td>
             <td style="color:#15803d;">${calcAccuracyText(st)}</td>
-            <td style="color:#2563eb;">${masteredCount}/15</td>
+            <td style="color:#2563eb;">${masteredCount}/${state.maxTableSpan}</td>
             <td style="font-size:1.1rem; color:#b45309;">⭐ ${st.stars || 0}</td>
             <td>
               ${canRemove ? `<button type="button" class="btn-remove-student" data-id="${st.id}" title="Remove student">Remove</button>` : '—'}
@@ -3233,7 +3780,6 @@
               removeStudent(st.id);
             });
           }
-
           tbody.appendChild(tr);
         });
       }
@@ -3254,15 +3800,13 @@
 
       function readLeaderboardAloud() {
         const ranked = getRankedStudents();
-        if (ranked.length === 0) {
+        if (!ranked.length) {
           readSingleText('There are no students in this leaderboard view yet.');
           return;
         }
-        const topSlice = ranked.slice(0, 5);
-        const items = topSlice.map((st, i) => ({
+        speakQueue(ranked.slice(0, 5).map((st, i) => ({
           text: `Rank ${i + 1}: ${st.name}, ${st.grade}, with ${st.stars || 0} stars.`
-        }));
-        speakQueue(items);
+        })));
       }
 
       function escapeHTML(str) {
@@ -3273,9 +3817,6 @@
           .replace(/"/g, '&quot;');
       }
 
-      // ======================================================================
-      // 9. STUDENT REGISTRATION & ROSTER MODAL
-      // ======================================================================
       function renderAvatarPicker() {
         const grid = document.getElementById('avatar-picker-grid');
         grid.innerHTML = '';
@@ -3296,9 +3837,7 @@
       function renderRosterModalGrid() {
         const grid = document.getElementById('roster-grid');
         grid.innerHTML = '';
-        const list = [state.guestProfile, ...state.students];
-
-        list.forEach(st => {
+        [state.guestProfile, ...state.students].forEach(st => {
           const isCurrent = st.id === state.currentStudentId;
           const card = document.createElement('div');
           card.className = 'roster-card' + (isCurrent ? ' current' : '');
@@ -3347,9 +3886,6 @@
         document.getElementById('panel-roster').classList.toggle('hidden', isReg);
       }
 
-      // ======================================================================
-      // 10. CONFETTI & TOAST HELPERS
-      // ======================================================================
       const confettiCanvas = document.getElementById('confetti-canvas');
       const cCtx = confettiCanvas.getContext('2d');
       let confettiParticles = [];
@@ -3391,7 +3927,6 @@
           p.vy += 0.44;
           p.rot += p.vRot;
           p.life -= 1;
-
           cCtx.save();
           cCtx.translate(p.x, p.y);
           cCtx.rotate((p.rot * Math.PI) / 180);
@@ -3400,11 +3935,8 @@
           cCtx.restore();
         });
         confettiParticles = confettiParticles.filter(p => p.life > 0);
-        if (confettiParticles.length > 0) {
-          requestAnimationFrame(runConfettiFrame);
-        } else {
-          confettiActive = false;
-        }
+        if (confettiParticles.length > 0) requestAnimationFrame(runConfettiFrame);
+        else confettiActive = false;
       }
 
       function showToast(msg) {
@@ -3415,62 +3947,73 @@
         el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
       }
 
-      // ======================================================================
-      // 11. EVENT LISTENERS & INITIALIZATION
-      // ======================================================================
       function switchMainTab(tab) {
         stopReadingAloud(false);
         playSound('pop');
         state.activeTab = tab;
 
         document.getElementById('tab-learn').className = 'btn-3d nav-tab' + (tab === 'learn' ? ' active-learn' : '');
+        document.getElementById('tab-topics').className = 'btn-3d nav-tab' + (tab === 'topics' ? ' active-topics' : '');
         document.getElementById('tab-quiz').className = 'btn-3d nav-tab' + (tab === 'quiz' ? ' active-quiz' : '');
         document.getElementById('tab-board').className = 'btn-3d nav-tab' + (tab === 'board' ? ' active-board' : '');
 
         document.getElementById('section-table-selector').classList.toggle('hidden', tab === 'board');
         document.getElementById('view-learn').classList.toggle('hidden', tab !== 'learn');
+        document.getElementById('view-topics').classList.toggle('hidden', tab !== 'topics');
         document.getElementById('view-quiz').classList.toggle('hidden', tab !== 'quiz');
         document.getElementById('view-board').classList.toggle('hidden', tab !== 'board');
 
-        if (tab === 'learn') {
-          renderLearnView();
-        } else if (tab === 'quiz') {
-          startNewQuizRound();
-        } else if (tab === 'board') {
+        if (tab === 'learn') renderLearnView();
+        else if (tab === 'topics') renderTopicsLab();
+        else if (tab === 'quiz') startNewQuizRound();
+        else if (tab === 'board') {
           renderLeaderboard();
           readSingleText('Classroom Leaderboard and Ranks.');
         }
       }
 
       function bindEvents() {
-        // Main Tabs
         document.getElementById('tab-learn').addEventListener('click', () => switchMainTab('learn'));
+        document.getElementById('tab-topics').addEventListener('click', () => switchMainTab('topics'));
         document.getElementById('tab-quiz').addEventListener('click', () => switchMainTab('quiz'));
         document.getElementById('tab-board').addEventListener('click', () => switchMainTab('board'));
 
-        // TTS Transport Controls
+        document.getElementById('btn-toggle-table-span').addEventListener('click', () => {
+          playSound('pop');
+          state.maxTableSpan = state.maxTableSpan === 20 ? 15 : 20;
+          saveToStorage();
+          renderTableGrid();
+          showToast(`Showing tables 1 to ${state.maxTableSpan}`);
+        });
+
+        document.querySelectorAll('.topic-pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            playSound('pop');
+            document.querySelectorAll('.topic-pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.activeTopic = btn.dataset.topic;
+            renderTopicsLab();
+          });
+        });
+
+        document.getElementById('btn-read-topic-steps').addEventListener('click', () => {
+          playSound('pop');
+          if (state.lastTopicSpokenText) readSingleText(state.lastTopicSpokenText);
+        });
+
         document.getElementById('btn-tts-play').addEventListener('click', () => {
-          if (state.readMode === 'paused') {
-            pauseOrResumeReading();
-          } else if (state.readQueue.length > 0 && state.queueIndex >= 0) {
-            playQueueItem(state.queueIndex);
-          } else if (state.activeTab === 'quiz') {
-            const { a, b } = state.currentQ;
-            readSingleText(`What is ${a} times ${b}?`);
-          } else if (state.activeTab === 'board') {
-            readLeaderboardAloud();
-          } else {
-            const t = state.selectedTable;
-            const m = state.selectedMultiplier;
-            readSingleText(`${t} times ${m} equals ${t * m}`);
-          }
+          if (state.readMode === 'paused') pauseOrResumeReading();
+          else if (state.readQueue.length > 0 && state.queueIndex >= 0) playQueueItem(state.queueIndex, ++state.speechSessionId);
+          else if (state.activeTab === 'quiz') readSingleText(state.currentQ.spokenText);
+          else if (state.activeTab === 'board') readLeaderboardAloud();
+          else if (state.activeTab === 'topics') readSingleText(state.lastTopicSpokenText);
+          else readSingleText(`${state.selectedTable} times ${state.selectedMultiplier} equals ${state.selectedTable * state.selectedMultiplier}`);
         });
 
         document.getElementById('btn-tts-pause').addEventListener('click', pauseOrResumeReading);
         document.getElementById('btn-tts-next').addEventListener('click', nextQueuedItem);
         document.getElementById('btn-tts-stop').addEventListener('click', () => stopReadingAloud(true));
 
-        // Speech Rate Pills
         document.querySelectorAll('.speed-pill').forEach(pill => {
           pill.addEventListener('click', () => {
             playSound('pop');
@@ -3481,16 +4024,14 @@
           });
         });
 
-        // Voice Select
         document.getElementById('voice-select').addEventListener('change', (e) => {
           state.selectedVoiceURI = e.target.value;
           saveToStorage();
           if (state.selectedVoiceURI) {
-            readSingleText(`Voice selected! ${getCurrentStudent().name}, let's practice math tables.`);
+            readSingleText(`Voice selected! ${getCurrentStudent().name}, let's practice math.`);
           }
         });
 
-        // Custom Read-Aloud Box & Sample Chips
         const readCustomInput = () => {
           const val = document.getElementById('custom-read-input').value.trim();
           if (!val) {
@@ -3518,7 +4059,6 @@
           });
         });
 
-        // Sound Mute Toggle
         document.getElementById('btn-sound').addEventListener('click', (e) => {
           state.soundEnabled = !state.soundEnabled;
           const btn = e.currentTarget;
@@ -3537,14 +4077,11 @@
           updateTTSStatusUI();
         });
 
-        // Learn Mode Controls
         document.getElementById('btn-toggle-max').addEventListener('click', (e) => {
           stopReadingAloud(false);
           playSound('pop');
           state.maxMultiplier = state.maxMultiplier === 10 ? 12 : 10;
-          if (state.selectedMultiplier > state.maxMultiplier) {
-            state.selectedMultiplier = state.maxMultiplier;
-          }
+          if (state.selectedMultiplier > state.maxMultiplier) state.selectedMultiplier = state.maxMultiplier;
           e.currentTarget.textContent = `🔢 Up to ×${state.maxMultiplier}`;
           renderLearnView();
           readSingleText(`Showing table up to times ${state.maxMultiplier}.`);
@@ -3554,8 +4091,7 @@
 
         document.getElementById('btn-read-explanation').addEventListener('click', () => {
           playSound('pop');
-          const sentence = getExplanationSentence(state.selectedTable, state.selectedMultiplier);
-          readSingleText(sentence);
+          readSingleText(getExplanationSentence(state.selectedTable, state.selectedMultiplier));
         });
 
         document.querySelectorAll('.emoji-choice').forEach(btn => {
@@ -3564,48 +4100,42 @@
             document.querySelectorAll('.emoji-choice').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             state.selectedEmoji = btn.dataset.emoji;
-            renderVisualArray(
-              state.selectedTable,
-              state.selectedMultiplier,
-              document.getElementById('visual-array-stage'),
-              true
-            );
+            renderVisualArray(state.selectedTable, state.selectedMultiplier, document.getElementById('visual-array-stage'), true);
             readSingleText(getExplanationSentence(state.selectedTable, state.selectedMultiplier));
           });
         });
 
-        // Quiz Mode Controls
         document.getElementById('btn-scope-single').addEventListener('click', () => {
           playSound('pop');
-          state.quizMixAll = false;
-          document.getElementById('btn-scope-single').classList.add('active');
-          document.getElementById('btn-scope-mix').classList.remove('active');
+          state.quizMode = 'single';
+          syncQuizModeButtons();
           startNewQuizRound();
         });
 
         document.getElementById('btn-scope-mix').addEventListener('click', () => {
           playSound('pop');
-          state.quizMixAll = true;
-          document.getElementById('btn-scope-mix').classList.add('active');
-          document.getElementById('btn-scope-single').classList.remove('active');
+          state.quizMode = 'mix';
+          syncQuizModeButtons();
+          startNewQuizRound();
+        });
+
+        document.getElementById('btn-scope-topics').addEventListener('click', () => {
+          playSound('pop');
+          state.quizMode = 'topics';
+          syncQuizModeButtons();
           startNewQuizRound();
         });
 
         document.getElementById('btn-quiz-speak').addEventListener('click', () => {
-          const { a, b } = state.currentQ;
           playSound('pop');
-          readSingleText(`What is ${a} times ${b}?`);
+          readSingleText(state.currentQ.spokenText);
         });
 
         document.getElementById('btn-quiz-hint').addEventListener('click', () => {
           playSound('pop');
           const drawer = document.getElementById('quiz-hint-drawer');
           drawer.classList.toggle('visible');
-          const { a, b } = state.currentQ;
-          const hintSentence = `Hint: Count ${b} ${b === 1 ? 'group' : 'groups'} of ${a} ${EMOJI_NAMES[state.selectedEmoji]}.`;
-          if (drawer.classList.contains('visible')) {
-            readSingleText(hintSentence);
-          }
+          if (drawer.classList.contains('visible')) readSingleText(state.currentQ.hintText);
         });
 
         document.getElementById('btn-play-again').addEventListener('click', () => {
@@ -3613,11 +4143,8 @@
           startNewQuizRound();
         });
 
-        document.getElementById('btn-view-ranks-after-quiz').addEventListener('click', () => {
-          switchMainTab('board');
-        });
+        document.getElementById('btn-view-ranks-after-quiz').addEventListener('click', () => switchMainTab('board'));
 
-        // Leaderboard Filters & Roster Actions
         document.querySelectorAll('.filter-pill').forEach(btn => {
           btn.addEventListener('click', () => {
             playSound('pop');
@@ -3646,20 +4173,18 @@
           playSound('pop');
           if (!resetArmed) {
             resetArmed = true;
-            const originalText = resetBtn.textContent;
+            const orig = resetBtn.textContent;
             resetBtn.textContent = '⚠️ Tap Again to Confirm';
             showToast('⚠️ This replaces saved classroom progress. Tap again to confirm.');
             resetTimer = setTimeout(() => {
               resetArmed = false;
-              resetBtn.textContent = originalText;
+              resetBtn.textContent = orig;
             }, 5000);
             return;
           }
-
           clearTimeout(resetTimer);
           resetArmed = false;
           resetBtn.textContent = '🔄 Reset Sample Class';
-
           state.students = createSeedStudents();
           state.currentStudentId = state.students[0].id;
           saveToStorage();
@@ -3671,11 +4196,11 @@
           showToast('🔄 Sample classroom roster restored');
         });
 
-        // Registration & Modal Controls
         document.getElementById('btn-open-profile').addEventListener('click', () => openProfileModal('register'));
         document.getElementById('btn-quick-register').addEventListener('click', () => openProfileModal('register'));
         document.getElementById('btn-lb-register').addEventListener('click', () => openProfileModal('register'));
         document.getElementById('btn-close-modal').addEventListener('click', closeProfileModal);
+
         document.getElementById('btn-guest-mode').addEventListener('click', () => {
           playSound('pop');
           state.currentStudentId = 'guest-local';
@@ -3730,20 +4255,18 @@
           playSound('correct');
           launchConfetti();
           showToast(`🎉 Registered ${newStudent.name}!`);
-          readSingleText(`Welcome ${newStudent.name} to ${grade}! Let's read and practice math tables.`);
+          readSingleText(`Welcome ${newStudent.name} to ${grade}! Let's practice math.`);
         });
       }
 
       function init() {
         loadFromStorage();
 
-        // Sync speed pill UI with loaded speechRate
         document.querySelectorAll('.speed-pill').forEach(pill => {
           const rate = Number(pill.dataset.rate);
           pill.classList.toggle('active', Math.abs(rate - state.speechRate) < 0.08);
         });
 
-        // Sync sound button UI
         const soundBtn = document.getElementById('btn-sound');
         if (!state.soundEnabled) {
           soundBtn.textContent = '🔇';
@@ -3760,6 +4283,7 @@
         renderRosterChipsBar();
         renderTableGrid();
         renderLearnView();
+        renderTopicsLab();
         updateTTSStatusUI();
       }
 
