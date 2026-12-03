@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Magic Math Learning Lab — Classes Nursery to 8th</title>
+  <title>Magic Learning Academy — Multisubject Learning Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -1657,6 +1657,44 @@
     .topic-learning-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.topic-panel{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:16px;line-height:1.65}.topic-panel h3{margin-bottom:8px;color:#3730a3}.worked-example{background:#fefce8;border-radius:12px;padding:12px;font-weight:900;white-space:pre-line}
     .topic-quiz{margin-top:16px;background:#fff;border:3px solid #a7f3d0;border-radius:18px;padding:16px}.topic-quiz-meta{display:flex;justify-content:space-between;gap:10px;color:#047857;font-weight:900;flex-wrap:wrap}.topic-quiz h3{font-size:1.3rem;margin:14px 0}.topic-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.topic-answer{padding:12px;border:2px solid #cbd5e1;border-radius:13px;background:#f8fafc;font-weight:900;cursor:pointer;min-height:48px}.topic-answer:disabled{cursor:default;opacity:.85}.topic-answer.correct{background:#dcfce7;border-color:#22c55e}.topic-answer.incorrect{background:#fee2e2;border-color:#ef4444}.photo-preview-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:9px}.student-photo-preview{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #60a5fa;background:#fff}.avatar-photo{width:100%;height:100%;object-fit:cover;border-radius:50%}.table-avatar .avatar-photo,.podium-avatar .avatar-photo{width:100%;height:100%}.roster-card-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #93c5fd}
     @media(max-width:600px){.topic-workspace{padding:12px}.topic-card{min-height:100px}}
+
+    /* Responsive refinements for phones, tablets and desktop */
+    @media (max-width: 760px) {
+      header { padding: 9px 10px; }
+      .header-inner { align-items: stretch; gap: 9px; }
+      .brand { min-width: 0; }
+      .brand-logo { width: 42px; height: 42px; font-size: 23px; }
+      .brand-subtitle { font-size: .7rem; }
+      .nav-tabs { width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+      .nav-tab { padding: 9px 5px; font-size: .78rem; min-width: 0; }
+      .header-right { width: 100%; justify-content: space-between; }
+      .tts-studio-card, .roster-strip-card, .card, .quiz-card { border-radius: 18px; }
+      .form-row-2 { grid-template-columns: 1fr !important; }
+      .modal-card { width: min(96vw, 720px); max-height: 92vh; overflow-y: auto; padding: 16px; }
+      .subject-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .admin-grid { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 420px) {
+      .subject-grid { grid-template-columns: 1fr; }
+      .brand-title h1 { font-size: 1.05rem; }
+      .nav-tab { font-size: .72rem; }
+      .tts-controls-group { flex-wrap: wrap; }
+    }
+    .subject-hub { max-width:1360px; margin:18px auto; padding:0 16px 28px; }
+    .subject-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:18px; }
+    .subject-card { background:#fff; border:2px solid #e2e8f0; border-radius:20px; padding:18px; box-shadow:0 8px 22px #1e293b12; }
+    .subject-card h3 { color:#1d4ed8; margin-bottom:8px; font-size:1.15rem; }
+    .subject-card p { color:#475569; line-height:1.55; margin-bottom:10px; }
+    .subject-card .subject-example { background:#eff6ff; border-radius:12px; padding:10px; font-weight:900; color:#1e40af; }
+    .hub-controls,.admin-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .admin-panel { max-width:1000px; margin:20px auto; padding:22px; background:#fff; border-radius:22px; box-shadow:var(--shadow-card); }
+    .admin-panel input,.admin-panel textarea,.admin-panel select { width:100%; padding:11px; border:1px solid #cbd5e1; border-radius:10px; font:inherit; }
+    .admin-panel label { display:block; font-weight:900; margin:8px 0 5px; }
+    .admin-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .admin-note { color:#64748b; font-size:.88rem; line-height:1.5; margin:10px 0; }
+    .school-banner { max-width:1360px; margin:10px auto 0; padding:0 18px; color:#334155; font-weight:900; }
+    .school-banner span { color:#1d4ed8; }
+
   </style>
 </head>
 <body>
@@ -1675,8 +1713,8 @@
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">🦁</div>
         <div class="brand-title">
-          <h1>Magic Math Learning Lab</h1>
-          <div class="brand-subtitle">Nursery to Class 8 • 12 Mathematics Topics • Read-Aloud &amp; Challenges</div>
+          <h1 id="brand-app-title">Magic Learning Academy</h1>
+          <div class="brand-subtitle" id="brand-app-subtitle">Nursery to Class 8 • Multisubject Learning • Read-Aloud &amp; Challenges</div>
         </div>
       </div>
 
@@ -1687,7 +1725,9 @@
         <button id="tab-quiz" class="btn-3d nav-tab" role="tab" aria-selected="false">
           🎮 Star Quiz
         </button>
-        <button id="tab-topics" class="btn-3d nav-tab" role="tab" aria-selected="false">🧠 12 Math Topics</button>
+        <button id="tab-topics" class="btn-3d nav-tab" role="tab" aria-selected="false">🧠 Mathematics Topics</button>
+        <button id="tab-subjects" class="btn-3d nav-tab" role="tab" aria-selected="false">📚 Subjects</button>
+        <button id="tab-admin" class="btn-3d nav-tab" type="button">⚙️ Admin</button>
         <button id="tab-board" class="btn-3d nav-tab" role="tab" aria-selected="false">
           🏆 Leaderboard &amp; Ranks
         </button>
@@ -2046,6 +2086,50 @@
   <!-- ========================================================================
        STUDENT REGISTRATION & ROSTER MODAL
        ======================================================================== -->
+  <div class="school-banner" id="school-banner" aria-live="polite"></div>
+  <section id="view-subjects" class="subject-hub hidden" aria-label="All subjects learning hub">
+    <div class="card" style="padding:22px">
+      <h2 class="panel-heading">📚 All-Subjects Learning Hub</h2>
+      <p style="color:#64748b;font-weight:800;margin:8px 0 16px">Choose a class to see the subjects available for that grade.</p>
+      <div class="hub-controls">
+        <div><label class="form-label" for="hub-grade">Class / Grade</label><select id="hub-grade" class="form-select"></select></div>
+        <div><label class="form-label" for="hub-subject">Subject</label><select id="hub-subject" class="form-select"></select></div>
+      </div>
+      <div id="subject-cards" class="subject-grid"></div>
+    </div>
+  </section>
+  <section id="view-admin" class="admin-panel hidden" aria-label="Administrator control panel">
+    <div id="admin-login-view">
+      <h2>🔐 Separate Administrator Account</h2>
+      <p class="admin-note">The administrator area is separate from the student learning interface. On first use, create an administrator password on this device. For a public multi-device deployment, connect a secure authentication/database service; this local password is not server-side security.</p>
+      <div id="admin-first-setup" class="hidden"><label for="admin-new-pin">Create administrator password</label><input id="admin-new-pin" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><label for="admin-confirm-pin">Confirm password</label><input id="admin-confirm-pin" type="password" minlength="8" autocomplete="new-password"><button id="btn-admin-create" class="btn-3d" style="margin-top:12px;background:#2563eb;color:white;padding:11px 18px">Create Admin Account</button></div>
+      <div id="admin-signin" class="hidden"><label for="admin-pin">Administrator password</label><input id="admin-pin" type="password" autocomplete="current-password"><button id="btn-admin-login" class="btn-3d" style="margin-top:12px;background:#2563eb;color:white;padding:11px 18px">Sign in as Admin</button></div>
+      <p id="admin-auth-message" class="admin-note" role="status"></p>
+    </div>
+    <div id="admin-dashboard" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>⚙️ School &amp; Content Management</h2><button id="btn-admin-logout" class="btn-3d" style="background:#fee2e2;color:#991b1b;padding:9px 14px">Log out</button></div>
+      <p class="admin-note">Update the school identity, learning hub introduction and Cloudinary photo-backup settings. These settings are stored in this browser until a cloud database is connected.</p>
+      <h3 style="margin:16px 0 8px">🏫 School Registration Details</h3><div class="admin-grid">
+        <div><label for="school-name">School Name *</label><input id="school-name" maxlength="120" placeholder="Enter registered school name"></div>
+        <div><label for="school-address">School Address *</label><textarea id="school-address" rows="2" maxlength="300" placeholder="Village, Zone, District, PIN"></textarea></div>
+        <div><label for="school-tagline">School / App Introduction</label><textarea id="school-tagline" rows="3" maxlength="500" placeholder="Welcome message and learning introduction"></textarea></div>
+        <div style="grid-column:1/-1"><label for="subject-content">Editable Subject Descriptions (JSON)</label><textarea id="subject-content" rows="9" spellcheck="false" placeholder="Edit subject descriptions and examples as JSON"></textarea><small class="admin-note">Edit the subject overview text here. Use the Excel uploader below for lesson-wise, class-wise learning content.</small></div>
+        <div style="grid-column:1/-1;border:2px solid #bfdbfe;border-radius:16px;padding:16px;background:#eff6ff">
+        <h3>📊 Upload / Update Learning Content with Excel</h3>
+        <p class="admin-note">Upload an .xlsx, .xls or .csv file. Each row can add or update one class-and-subject lesson. Required columns: Grade, Subject, Title, Content. Optional: Example, Activity, Question, Answer. Existing rows with the same Grade + Subject + Title are replaced; other lessons are kept.</p>
+        <div class="admin-actions"><input id="learning-excel-file" type="file" accept=".xlsx,.xls,.csv" style="max-width:360px"><button id="btn-import-learning" class="btn-3d" style="background:#2563eb;color:white;padding:10px 16px">⬆ Import / Update Excel Content</button><button id="btn-download-template" class="btn-3d" style="background:#0f766e;color:white;padding:10px 16px">⬇ Download Excel Template</button></div>
+        <p id="excel-import-status" class="admin-note" role="status"></p>
+      </div>
+      <div><label for="cloud-name">Cloudinary Cloud Name</label><input id="cloud-name" placeholder="your-cloud-name"></div>
+        <div><label for="cloud-preset">Cloudinary Unsigned Upload Preset</label><input id="cloud-preset" placeholder="unsigned_upload_preset"></div>
+        <div><label for="cloud-folder">Cloudinary Folder (optional)</label><input id="cloud-folder" placeholder="student-photos"></div>
+      </div>
+      <p class="admin-note">Cloudinary setup: create an <b>unsigned upload preset</b> in your Cloudinary dashboard and enter its name above. Do not put your Cloudinary API secret in this page. Student photos are uploaded only after this configuration is saved. Cloudinary stores images, not student records or quiz progress. Export/import moves the app data between devices; automatic live cross-device student-data sync needs a shared database and secure access policies, which are not included in this static HTML package.</p>
+      <div class="admin-actions"><button id="btn-save-admin" class="btn-3d" style="background:#16a34a;color:#fff;padding:11px 18px">💾 Save School &amp; Content</button><button id="btn-export-data" class="btn-3d" style="background:#0ea5e9;color:#fff;padding:11px 18px">⬇ Export Data Backup</button><label class="btn-3d" for="import-data-file" style="background:#f1f5f9;color:#334155;padding:11px 18px;cursor:pointer">⬆ Import Backup</label><input id="import-data-file" type="file" accept="application/json,.json" hidden></div>
+      <p id="admin-save-status" class="admin-note" role="status"></p>
+    </div>
+  </section>
+
   <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
     <div class="modal-card">
       <div class="modal-header">
@@ -3791,8 +3875,8 @@
         document.getElementById('mtab-roster').addEventListener('click', () => switchModalTab('roster'));
 
         const photoInput=document.getElementById('reg-photo'),photoPreview=document.getElementById('reg-photo-preview');
-        photoInput.addEventListener('change',async()=>{const file=photoInput.files&&photoInput.files[0];if(!file)return;try{state.pendingPhoto=await compressStudentPhoto(file);photoPreview.src=state.pendingPhoto;photoPreview.classList.remove('hidden');document.getElementById('photo-help').textContent='Photo ready. It will be saved with this student profile.';}catch(err){state.pendingPhoto='';photoInput.value='';showToast(err.message);}});
-        document.getElementById('btn-clear-photo').addEventListener('click',()=>{state.pendingPhoto='';photoInput.value='';photoPreview.removeAttribute('src');photoPreview.classList.add('hidden');document.getElementById('photo-help').textContent='A square, compressed copy is saved in this browser on this device.';});
+        photoInput.addEventListener('change',async()=>{const file=photoInput.files&&photoInput.files[0];if(!file)return;try{state.pendingPhoto=await compressStudentPhoto(file);let cloud={};try{cloud=JSON.parse(localStorage.getItem('magic_academy_admin_v1')||'{}')}catch(e){}if(cloud.cloudName&&cloud.uploadPreset){document.getElementById('photo-help').textContent='Backing up photo to Cloudinary…';const blob=await (await fetch(state.pendingPhoto)).blob();const fd=new FormData();fd.append('file',blob,'student-photo.jpg');fd.append('upload_preset',cloud.uploadPreset);if(cloud.cloudFolder)fd.append('folder',cloud.cloudFolder);const response=await fetch('https://api.cloudinary.com/v1_1/'+encodeURIComponent(cloud.cloudName)+'/image/upload',{method:'POST',body:fd});if(!response.ok)throw new Error('Cloudinary upload failed. Check your cloud name and unsigned preset.');const uploaded=await response.json();state.pendingPhoto=uploaded.secure_url||state.pendingPhoto;document.getElementById('photo-help').textContent='Photo backed up to Cloudinary.';}else{document.getElementById('photo-help').textContent='Photo ready. Configure Cloudinary in Admin to back it up online.';}photoPreview.src=state.pendingPhoto;photoPreview.classList.remove('hidden');}catch(err){state.pendingPhoto='';photoInput.value='';showToast(err.message);document.getElementById('photo-help').textContent=err.message;}});
+        document.getElementById('btn-clear-photo').addEventListener('click',()=>{state.pendingPhoto='';window.__academyCloudPhoto='';photoInput.value='';photoPreview.removeAttribute('src');photoPreview.classList.add('hidden');document.getElementById('photo-help').textContent='Photo backup status depends on Cloudinary configuration.';});
 
         document.getElementById('form-register').addEventListener('submit', (e) => {
           e.preventDefault();
@@ -3830,7 +3914,7 @@
 
           nameInput.value = '';
           document.getElementById('reg-roll').value = '';
-          state.pendingPhoto='';photoInput.value='';photoPreview.removeAttribute('src');photoPreview.classList.add('hidden');document.getElementById('photo-help').textContent='A square, compressed copy is saved in this browser on this device.';
+          state.pendingPhoto='';window.__academyCloudPhoto='';photoInput.value='';photoPreview.removeAttribute('src');photoPreview.classList.add('hidden');document.getElementById('photo-help').textContent='Photo backup status depends on Cloudinary configuration.';
           closeProfileModal();
 
           playSound('correct');
@@ -3876,5 +3960,190 @@
       }
     })();
   </script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  const APP_KEY = 'magic_academy_admin_v1';
+  const CORE_KEY = 'magic_math_learning_lab_v2';
+  const $ = id => document.getElementById(id);
+  const classes = [
+    ['Nursery','Nursery'],['LKG','LKG'],['UKG','UKG'],
+    ['1st Primary','1st Grade'],['2nd Primary','2nd Grade'],
+    ['3rd Primary','3rd Grade'],['4th Primary','4th Grade'],
+    ['5th Primary','5th Grade'],['6th','6th Grade'],['7th','7th Grade'],['8th','8th Grade']
+  ];
+  const gradeNum = g => ({Nursery:0,LKG:0,UKG:0,'1st Primary':1,'2nd Primary':2,'3rd Primary':3,'4th Primary':4,'5th Primary':5,'6th':6,'7th':7,'8th':8}[g] ?? 1);
+  const subjects = {
+    Mathematics: {icon:'🔢',range:'Nursery–8th',desc:'Number sense, operations, tables, fractions, decimals, ratios, patterns, geometry, area, measurement and data handling.',example:g=>g<=2?'Count, compare numbers and make equal groups.':g<=5?'Explore fractions, measurement, perimeter and area.':'Solve ratio, algebra, geometry, area, volume and data problems.'},
+    Urdu: {icon:'اردو',range:'Nursery–8th',desc:'حروفِ تہجی، آوازیں، الفاظ، پڑھنا، لکھنا، املا اور آسان جملے۔',example:g=>'حروف پہچانیں، الفاظ پڑھیں اور آسان جملے بنائیں۔'},
+    Kashmiri: {icon:'🗣️',range:'Nursery–8th',desc:'Kashmiri letters and sounds, familiar vocabulary, listening, speaking and simple reading.',example:g=>'Learn familiar words for family, school, colours and everyday objects.'},
+    English: {icon:'🔤',range:'Nursery–8th',desc:'Alphabet, phonics, vocabulary, sight words, simple sentences, listening and early reading.',example:g=>'A a – apple; identify sounds and read short, familiar sentences.'},
+    EVS: {icon:'🌱',range:'3rd–5th',desc:'Our surroundings, family and community, plants, animals, food, water, health, safety and environment.',example:g=>'Observe a plant and identify its root, stem, leaves and flower.'},
+    Science: {icon:'🔬',range:'6th–8th',desc:'Scientific observation, living and non-living things, materials, motion, force, energy, light, sound and environment.',example:g=>'Observe, ask a question, make a prediction and record evidence.'},
+    'Social Science': {icon:'🌍',range:'6th–8th',desc:'History, geography, civics, communities, resources, maps, culture and responsible citizenship.',example:g=>'Use a map to locate places and explain how people interact with their environment.'}
+  };
+  let config = {schoolName:'',schoolAddress:'',tagline:'',cloudName:'',uploadPreset:'',cloudFolder:'student-photos',subjectContent:{},learningContent:[]};
+  function escapeText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function readConfig() {
+    try { config = {...config, ...JSON.parse(localStorage.getItem(APP_KEY) || '{}')}; } catch (_) {}
+  }
+  function saveConfig() {
+    localStorage.setItem(APP_KEY, JSON.stringify(config));
+    renderSchoolBanner();
+  }
+  function renderSchoolBanner() {
+    $('school-banner').innerHTML = config.schoolName
+      ? '<span>' + escapeText(config.schoolName) + '</span>' +
+        (config.schoolAddress ? ' · ' + escapeText(config.schoolAddress) : '') +
+        (config.tagline ? '<div style="font-weight:700;color:#64748b">' + escapeText(config.tagline) + '</div>' : '')
+      : '';
+  }
+  function availableSubjects(grade) {
+    const n = gradeNum(grade);
+    return Object.keys(subjects).filter(name => {
+      if (name === 'Mathematics') return true;
+      if (['Urdu','Kashmiri','English'].includes(name)) return n >= 0 && n <= 8;
+      if (name === 'EVS') return n >= 3 && n <= 5;
+      return n >= 6 && n <= 8;
+    });
+  }
+  function renderSubjectHub() {
+    const grade = $('hub-grade').value;
+    const names = availableSubjects(grade);
+    const previous = $('hub-subject').value;
+    $('hub-subject').innerHTML = '<option value="all">All subjects</option>' + names.map(name => '<option value="' + escapeText(name) + '">' + escapeText(name) + '</option>').join('');
+    if (names.includes(previous)) $('hub-subject').value = previous;
+    const selected = $('hub-subject').value;
+    $('subject-cards').innerHTML = names.filter(name => selected === 'all' || selected === name).map(name => {
+      const base = subjects[name];
+      const custom = (config.subjectContent && config.subjectContent[name]) || {};
+      const example = custom.example || base.example(gradeNum(grade));
+      return `<article class="subject-card"><h3>${escapeText(custom.icon || base.icon)} ${escapeText(name)}</h3>
+        <small style="font-weight:900;color:#64748b">Classes ${escapeText(custom.range || base.range)}</small>
+        <p>${escapeText(custom.desc || base.desc)}</p><div class="subject-example">${escapeText(example)}</div>
+        ${(config.learningContent||[]).filter(item => gradeNum(item.grade)===gradeNum(grade) && item.subject.toLowerCase()===name.toLowerCase()).map(item => `<div style="margin-top:12px;padding:13px;border:1px solid #dbeafe;border-radius:13px;background:#f8fafc"><h4>${escapeText(item.title)}</h4><p style="white-space:pre-wrap">${escapeText(item.content)}</p>${item.example?`<p><b>Example:</b> ${escapeText(item.example)}</p>`:''}${item.activity?`<p><b>Activity:</b> ${escapeText(item.activity)}</p>`:''}${item.question?`<p><b>Check your learning:</b> ${escapeText(item.question)}</p>`:''}${item.answer?`<details><summary>Show answer</summary><p>${escapeText(item.answer)}</p></details>`:''}</div>`).join('')}</article>`;
+    }).join('');
+  }
+  const validSubjectForGrade = (subject, grade) => availableSubjects(grade).some(x=>x.toLowerCase()===String(subject||'').trim().toLowerCase());
+  function normalizeGrade(value){const v=String(value||'').trim().toLowerCase().replace(/\s+/g,'');const map={'nursery':'Nursery','lkg':'LKG','ukg':'UKG','balvatika':'UKG','1':'1st Primary','1st':'1st Primary','1stprimary':'1st Primary','2':'2nd Primary','2nd':'2nd Primary','2ndprimary':'2nd Primary','3':'3rd Primary','3rd':'3rd Primary','3rdprimary':'3rd Primary','4':'4th Primary','4th':'4th Primary','4thprimary':'4th Primary','5':'5th Primary','5th':'5th Primary','5thprimary':'5th Primary','6':'6th','6th':'6th','7':'7th','7th':'7th','8':'8th','8th':'8th'};return map[v]||String(value||'').trim();}
+  function importLearningExcel(file){
+    if(!window.XLSX) throw new Error('Excel reader could not load. Check internet connection and reload the app.');
+    const reader=new FileReader();reader.onload=event=>{try{const wb=XLSX.read(event.target.result,{type:'array'});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});if(!rows.length)throw new Error('The first worksheet is empty.');
+      const incoming=rows.map((r,i)=>{const keys={};Object.keys(r).forEach(k=>keys[k.toLowerCase().trim()]=r[k]);const get=k=>String(keys[k]??'').trim();const item={grade:normalizeGrade(get('grade')||get('class')),subject:get('subject'),title:get('title'),content:get('content'),example:get('example'),activity:get('activity'),question:get('question'),answer:get('answer')};if(!item.grade||!item.subject||!item.title||!item.content)throw new Error(`Row ${i+2}: Grade, Subject, Title and Content are required.`);if(!validSubjectForGrade(item.subject,item.grade))throw new Error(`Row ${i+2}: ${item.subject} is not available for ${item.grade}. Check the subject/class mapping.`);return item;});
+      const current=config.learningContent||[];incoming.forEach(item=>{const idx=current.findIndex(x=>gradeNum(x.grade)===gradeNum(item.grade)&&x.subject.toLowerCase()===item.subject.toLowerCase()&&x.title.toLowerCase()===item.title.toLowerCase());if(idx>=0)current[idx]=item;else current.push(item);});config.learningContent=current;saveConfig();renderSubjectHub();$('excel-import-status').textContent=`Success: ${incoming.length} Excel row(s) imported or updated. Existing unrelated lessons were preserved.`;
+    }catch(err){$('excel-import-status').textContent='Import failed: '+err.message;}};reader.readAsArrayBuffer(file);
+  }
+  function downloadExcelTemplate(){if(!window.XLSX){$('excel-import-status').textContent='Excel library unavailable. Check internet connection.';return;}const rows=[{Grade:'3rd Primary',Subject:'Urdu',Title:'سبق کا عنوان',Content:'یہاں سبق کا متن لکھیں',Example:'مثال',Activity:'سرگرمی',Question:'سوال',Answer:'جواب'},{Grade:'6th',Subject:'Science',Title:'Plants',Content:'Lesson content goes here',Example:'Example',Activity:'Activity',Question:'Question',Answer:'Answer'},{Grade:'7th',Subject:'Kashmiri',Title:'وُچھُن تہٕ وُنُن',Content:'سبقٕچ تفصیل',Example:'',Activity:'',Question:'',Answer:''}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Learning Content');XLSX.writeFile(wb,'Learning-Content-Upload-Template.xlsx');}
+
+  function showView(viewId) {
+    ['view-learn','view-quiz','view-topics','view-board','view-subjects','view-admin','section-table-selector'].forEach(id => {
+      const element = $(id); if (element) element.classList.add('hidden');
+    });
+    if (viewId === 'view-subjects' || viewId === 'view-admin') $(viewId).classList.remove('hidden');
+    else {
+      const view = $(viewId); if (view) view.classList.remove('hidden');
+      if (viewId !== 'view-board' && viewId !== 'view-topics') $('section-table-selector').classList.remove('hidden');
+    }
+    document.querySelectorAll('.nav-tab').forEach(button => {
+      button.classList.remove('active-learn','active-quiz');
+      button.setAttribute('aria-selected','false');
+    });
+    const tabId = viewId === 'view-subjects' ? 'tab-subjects' : viewId === 'view-admin' ? 'tab-admin' :
+      viewId === 'view-board' ? 'tab-board' : viewId === 'view-topics' ? 'tab-topics' :
+      viewId === 'view-quiz' ? 'tab-quiz' : 'tab-learn';
+    $(tabId).classList.add('active-quiz');
+    $(tabId).setAttribute('aria-selected','true');
+  }
+  function openAdmin() {
+    showView('view-admin');
+    const configured = !!localStorage.getItem(APP_KEY + '_admin_hash');
+    $('admin-first-setup').classList.toggle('hidden', configured);
+    $('admin-signin').classList.toggle('hidden', !configured);
+    $('admin-dashboard').classList.add('hidden');
+    $('admin-auth-message').textContent = configured
+      ? 'Sign in to manage school details and learning content.'
+      : 'First-time setup: create an administrator password of at least 8 characters.';
+  }
+  async function passwordHash(value) {
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+    return [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2,'0')).join('');
+  }
+  function fillAdminForm() {
+    $('school-name').value = config.schoolName;
+    $('school-address').value = config.schoolAddress;
+    $('school-tagline').value = config.tagline;
+    $('subject-content').value = JSON.stringify(config.subjectContent || {}, null, 2);
+    $('cloud-name').value = config.cloudName;
+    $('cloud-preset').value = config.uploadPreset;
+    $('cloud-folder').value = config.cloudFolder || 'student-photos';
+  }
+  function showAdminDashboard() {
+    $('admin-login-view').classList.add('hidden');
+    $('admin-dashboard').classList.remove('hidden');
+    fillAdminForm();
+  }
+  function exportBackup() {
+    const backup = {app:'Magic Learning Academy',version:1,exportedAt:new Date().toISOString(),appSettings:config,
+      core:JSON.parse(localStorage.getItem(CORE_KEY) || '{}')};
+    const blob = new Blob([JSON.stringify(backup,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url; link.download = 'magic-learning-academy-backup.json'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function importBackup(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const backup = JSON.parse(reader.result);
+        if (!backup || !backup.core || !Array.isArray(backup.core.students)) throw new Error('This file is not a valid academy backup.');
+        localStorage.setItem(CORE_KEY, JSON.stringify(backup.core));
+        if (backup.appSettings) { config = {...config,...backup.appSettings}; saveConfig(); fillAdminForm(); }
+        $('admin-save-status').textContent = 'Backup imported. Reload this page to refresh the student and learning data.';
+      } catch (error) { $('admin-save-status').textContent = error.message; }
+    };
+    reader.readAsText(file);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    readConfig(); renderSchoolBanner();
+    classes.forEach(([value,label]) => { const option=document.createElement('option'); option.value=value; option.textContent=label; $('hub-grade').appendChild(option); });
+    $('hub-grade').value='2nd Primary'; renderSubjectHub();
+    $('hub-grade').addEventListener('change',renderSubjectHub);
+    $('hub-subject').addEventListener('change',renderSubjectHub);
+    ['tab-learn','tab-quiz','tab-topics','tab-board'].forEach(id => $(id).addEventListener('click', () => { $('view-subjects').classList.add('hidden'); $('view-admin').classList.add('hidden'); }, true));
+    $('tab-subjects').addEventListener('click',() => { showView('view-subjects'); renderSubjectHub(); });
+    $('tab-admin').addEventListener('click',openAdmin);
+    $('btn-admin-create').addEventListener('click',async () => {
+      const first=$('admin-new-pin').value, second=$('admin-confirm-pin').value;
+      if (first.length < 8 || first !== second) { $('admin-auth-message').textContent='Passwords must match and contain at least 8 characters.'; return; }
+      localStorage.setItem(APP_KEY+'_admin_hash',await passwordHash(first)); showAdminDashboard();
+    });
+    $('btn-admin-login').addEventListener('click',async () => {
+      const saved=localStorage.getItem(APP_KEY+'_admin_hash');
+      if (await passwordHash($('admin-pin').value) === saved) showAdminDashboard();
+      else $('admin-auth-message').textContent='Incorrect administrator password.';
+    });
+    $('btn-admin-logout').addEventListener('click',openAdmin);
+    $('btn-save-admin').addEventListener('click',() => {
+      const name=$('school-name').value.trim(), address=$('school-address').value.trim();
+      if (!name || !address) { $('admin-save-status').textContent='Please enter both School Name and School Address.'; return; }
+      let subjectContent;
+      try { subjectContent=JSON.parse($('subject-content').value || '{}'); if (!subjectContent || typeof subjectContent !== 'object' || Array.isArray(subjectContent)) throw new Error(); }
+      catch (_) { $('admin-save-status').textContent='Subject content must be valid JSON. Use an object with subject names and description/example values.'; return; }
+      config={...config,schoolName:name,schoolAddress:address,tagline:$('school-tagline').value.trim(),
+        cloudName:$('cloud-name').value.trim(),uploadPreset:$('cloud-preset').value.trim(),
+        cloudFolder:$('cloud-folder').value.trim(),subjectContent};
+      saveConfig();
+      $('admin-save-status').textContent='School registration details and learning content saved.';
+    });
+    $('btn-export-data').addEventListener('click',exportBackup);
+    $('btn-import-learning').addEventListener('click',()=>{const f=$('learning-excel-file').files[0];if(!f){$('excel-import-status').textContent='Please choose an Excel or CSV file first.';return;}importLearningExcel(f);});
+    $('btn-download-template').addEventListener('click',downloadExcelTemplate);
+    $('import-data-file').addEventListener('change',event => { if (event.target.files[0]) importBackup(event.target.files[0]); event.target.value=''; });
+  });
+})();
+</script>
 </body>
 </html>
