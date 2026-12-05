@@ -1,0 +1,34 @@
+MAGIC LEARNING ACADEMY — SECURITY NOTES
+========================================
+
+Cloud lesson quiz data flow
+---------------------------
+1. Browser loads published lessons and receives question text and options.
+2. Frontend strips answer-like properties from every loaded cloud question.
+3. Student submits selected options to academy-students.
+4. The Edge Function authenticates the student, verifies the lesson belongs
+   to the student's grade, fetches the private answer key with service_role,
+   calculates the score, and records the result through the database RPC.
+
+Never expose answer keys in:
+- public.lessons.questions
+- browser JavaScript constants
+- HTML data attributes
+- public storage files
+- API responses to anon/authenticated users
+
+Current live verification (2026-12-05)
+---------------------------------------
+- 53 lessons; 159 questions.
+- 0 lessons contain an answer property in public questions.
+- 53 private answer-key records containing 159 answers.
+- All 53 private key lengths match their corresponding public question arrays.
+- anon/authenticated cannot execute answer-key RPC functions or select the
+  private answer-key table.
+- academy-students Edge Function v19 is ACTIVE.
+
+Known remaining item
+--------------------
+Supabase Auth leaked-password protection remains disabled and needs to be
+enabled in the Supabase Auth dashboard. It was not changed as part of this
+frontend package update.
