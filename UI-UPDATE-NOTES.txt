@@ -1,0 +1,15 @@
+MAGIC LEARNING ACADEMY — LEARNER UI UPDATE
+
+Implemented in root index.html:
+1. Learning navigation group is collapsed by default so the header stays uncluttered.
+2. The learning hub no longer displays every subject at once.
+3. The subject selector starts with “Choose a subject…” and shows only the selected subject.
+4. No subject lesson cards are rendered until a subject is selected.
+5. Each lesson initially shows its lesson content and optional example only.
+6. Activity and quiz content is hidden until the learner taps “Move to Activity / Quiz”.
+7. The reveal control is accessible (aria-expanded) and can be used to hide the activity/quiz again.
+8. The subject selector and class selector are mobile responsive; the controls stack on narrow screens.
+9. Existing cloud lesson loading, answer-key sanitization, server-side quiz submission, student progress and admin workflows are retained.
+
+No Supabase schema, RLS policy, Edge Function, service-role key, or project settings were changed by this UI update.
+The archived Edge Function v7 remains archived and must not be deployed over the live v19 function.
